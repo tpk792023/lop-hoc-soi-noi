@@ -256,9 +256,9 @@ C. CO2
 D. CH4
 => 2C2H5OH + 2Na → 2C2H5ONa + H2.
 
-Câu 28. Trong 500 mL cồn 70° có bao nhiêu mL ethylic alcohol nguyên chất?
-Đáp án: 350 mL
-=> V = 500 . 70 : 100 = 350 mL.
+Câu 28. Trong 300 mL cồn 90° có bao nhiêu mL ethylic alcohol nguyên chất?
+Đáp án: 270 mL
+=> V = 300 . 90 : 100 = 270 mL.
 
 Câu 29. Nhóm nguyên tử nào gây nên tính chất đặc trưng của ethylic alcohol?
 A. –COOH

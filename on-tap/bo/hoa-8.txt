@@ -236,12 +236,12 @@ Câu 29. Trong 200 g dung dịch NaCl 0,9% có bao nhiêu gam NaCl?
 Đáp án: 1,8 g | 1,8 gam
 => m = 200 . 0,9 : 100 = 1,8 g.
 
-Câu 30. Bạn An pha 500 g nước muối 0,9% từ muối ăn (NaCl) và nước để súc miệng.
-[Đ] Bạn An cần dùng 4,5 g NaCl
-[S] Bạn An cần dùng 500 g nước
+Câu 30. Bạn An pha 400 g nước muối 2% từ muối ăn (NaCl) và nước để ngâm rau sống.
+[Đ] Bạn An cần dùng 8 g NaCl
+[S] Bạn An cần dùng 400 g nước
 [Đ] Trong dung dịch này, nước là dung môi
 [S] Khi cho thêm nước vào, nồng độ phần trăm của dung dịch tăng lên
-=> NaCl: 500 . 0,9 : 100 = 4,5 g; nước: 500 – 4,5 = 495,5 g. Thêm nước thì dung dịch loãng đi.
+=> NaCl: 400 . 2 : 100 = 8 g; nước: 400 – 8 = 392 g. Thêm nước thì dung dịch loãng đi.
 
 Câu 31. Để đường phèn tan nhanh hơn trong nước, cách nào sau đây phù hợp?
 A. Để nguyên cục đường, dùng nước lạnh
@@ -305,9 +305,9 @@ C. luôn bằng khối lượng của một chất phản ứng
 *D. bằng tổng khối lượng các chất phản ứng
 => Đây là nội dung định luật bảo toàn khối lượng.
 
-Câu 39. Đốt cháy hết 2,4 g Mg trong khí O2, thu được 4 g MgO. Khối lượng O2 đã phản ứng là bao nhiêu gam?
-Đáp án: 1,6 g | 1,6 gam
-=> Khối lượng O2 = 4 – 2,4 = 1,6 g.
+Câu 39. Nung nóng 12,8 g bột đồng (Cu) trong khí O2 đến khi phản ứng hết, thu được 16 g CuO. Khối lượng O2 đã phản ứng là bao nhiêu gam?
+Đáp án: 3,2 g | 3,2 gam
+=> Khối lượng O2 = 16 – 12,8 = 3,2 g.
 
 Câu 40. Phương trình hoá học nào sau đây viết đúng?
 A. H2 + O2 → H2O
