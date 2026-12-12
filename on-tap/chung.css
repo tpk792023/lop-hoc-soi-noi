@@ -1,0 +1,23 @@
+/* Giấy ô li, mực tím, bút đỏ */
+:root{--giay:#f8f9fd;--trang:#fff;--oli:#e3e7f5;--ke:#c9cfe6;--muc:#35278a;--muc-nhat:#ecebf8;--chu:#1e1a3c;--chu-nhat:#5b587a;--do:#c8102e;--do-nhat:#fdecee;--xanh:#0a6e45;--xanh-nhat:#e4f4ec;--da-quang:#ffe77d;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background-color:var(--giay);color:var(--chu);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:3px solid #7c6ee0;outline-offset:2px}
+[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol{margin:0}
+sub,sup{font-size:.68em;line-height:0}
+.nut{border:2px solid var(--muc);background:var(--trang);color:var(--muc);border-radius:10px;padding:.5em 1em;font-weight:600;white-space:nowrap}
+.nut:hover:not(:disabled){background:var(--muc-nhat)}
+.nut.chinh{background:var(--muc);color:#fff}
+.nut.chinh:hover:not(:disabled){background:#281c70}
+.nut.do{border-color:var(--do);color:var(--do)}
+/* Chữ cái phương án, được khoanh tròn như làm bài trên giấy */
+.chu-cai{position:relative;display:inline-grid;place-items:center;width:2em;height:2em;flex:none;font-weight:700;color:var(--muc)}
+.chu-cai svg{position:absolute;inset:-.18em;width:calc(100% + .36em);height:calc(100% + .36em);fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;overflow:visible;pointer-events:none}
+.chu-cai path{stroke-dasharray:300;animation:khoanh .45s ease-out both}
+@keyframes khoanh{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}

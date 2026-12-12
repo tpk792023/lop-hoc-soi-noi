@@ -1,0 +1,136 @@
+TÊN: Hoá 7 – Ôn tập cuối học kì I
+
+# Bài 2. Nguyên tử
+
+== Cấu tạo nguyên tử
+- Hạt nhân gồm proton (điện tích +1) và neutron (không mang điện)
+- Vỏ gồm các electron (điện tích –1) xếp thành từng lớp
+- Nguyên tử trung hoà về điện: số proton = số electron
+- Khối lượng nguyên tử (amu) ≈ số proton + số neutron
+- Lớp thứ nhất có tối đa 2 electron, lớp thứ hai có tối đa 8 electron
+
+Câu 1. Hạt nào mang điện tích dương trong nguyên tử?
+A. Electron
+*B. Proton
+C. Neutron
+D. Phân tử
+
+Câu 2. Nguyên tử sodium có 11 proton. Số electron của nguyên tử sodium là bao nhiêu?
+Đáp án: 11
+=> Nguyên tử trung hoà về điện nên số electron bằng số proton.
+
+Câu 3. Nguyên tử carbon có 6 proton và 6 neutron. Khối lượng của nguyên tử carbon khoảng
+A. 6 amu
+B. 18 amu
+C. 36 amu
+*D. 12 amu
+=> Khối lượng ≈ 6 + 6 = 12 amu; khối lượng electron rất nhỏ nên bỏ qua.
+
+# Bài 3. Nguyên tố hoá học
+
+== Nguyên tố hoá học
+- Tập hợp những nguyên tử có cùng số proton trong hạt nhân
+- Kí hiệu: chữ cái đầu viết in hoa, chữ sau (nếu có) viết thường
+- Nhớ: Na (sodium), K (potassium), Ca (calcium), Fe (iron), Cu (copper), Ag (silver)
+
+Câu 4. Các nguyên tử của cùng một nguyên tố hoá học có cùng
+*A. số proton
+B. số neutron
+C. khối lượng
+D. tổng số hạt trong hạt nhân
+
+Câu 5. Kí hiệu hoá học của nguyên tố potassium là
+A. P
+B. Po
+*C. K
+D. Ca
+=> P là phosphorus, Ca là calcium.
+
+# Bài 4. Sơ lược về bảng tuần hoàn các nguyên tố hoá học
+
+== Bảng tuần hoàn
+- Các nguyên tố xếp theo chiều tăng dần điện tích hạt nhân
+- Chu kì (hàng): cùng số lớp electron; số thứ tự chu kì = số lớp electron
+- Nhóm (cột): tính chất hoá học tương tự nhau
+- Với nhóm A: số thứ tự nhóm = số electron lớp ngoài cùng
+
+Câu 6. Bảng tuần hoàn hiện nay có bao nhiêu chu kì?
+Đáp án: 7 | bảy
+
+Câu 7. Nguyên tử magnesium có 12 electron xếp thành ba lớp: 2, 8, 2. Vị trí của magnesium trong bảng tuần hoàn là
+A. chu kì 2, nhóm IIIA
+*B. chu kì 3, nhóm IIA
+C. chu kì 2, nhóm IIA
+D. chu kì 3, nhóm VIIIA
+=> 3 lớp electron nên ở chu kì 3; 2 electron lớp ngoài cùng nên thuộc nhóm IIA.
+
+# Bài 5. Phân tử – Đơn chất – Hợp chất
+
+== Phân tử, đơn chất, hợp chất
+- Đơn chất tạo nên từ một nguyên tố: O2, H2, Fe
+- Hợp chất tạo nên từ hai nguyên tố trở lên: H2O, CO2, NaCl
+- Khối lượng phân tử bằng tổng khối lượng các nguyên tử trong phân tử
+
+Câu 8. Dãy nào sau đây chỉ gồm các đơn chất?
+A. H2O, O2, N2
+B. CO2, NaCl, H2
+C. Fe, CH4, O2
+*D. H2, O2, Cu
+
+Câu 9. Khối lượng phân tử của CO2 là bao nhiêu amu? (Biết C = 12; O = 16)
+Đáp án: 44 amu
+=> 12 + 2 . 16 = 44 amu.
+
+# Bài 6. Giới thiệu về liên kết hoá học
+
+== Liên kết ion và liên kết cộng hoá trị
+- Nguyên tử khí hiếm có lớp electron ngoài cùng bền vững
+- Liên kết ion: kim loại nhường electron cho phi kim, tạo ion dương và ion âm hút nhau
+- Liên kết cộng hoá trị: các nguyên tử dùng chung một hay nhiều cặp electron
+- Chất ion: rắn, khó nóng chảy; chất cộng hoá trị có thể là rắn, lỏng hoặc khí
+
+Câu 10. Phân tử nào sau đây có liên kết cộng hoá trị?
+*A. H2O
+B. NaCl
+C. MgO
+D. KCl
+=> H và O đều là phi kim nên dùng chung electron.
+
+Câu 11. Một bạn học sinh tìm hiểu sự tạo thành muối ăn NaCl từ nguyên tử Na (11 electron) và nguyên tử Cl (17 electron).
+[Đ] Nguyên tử Na nhường 1 electron tạo thành ion Na^{+}
+[S] Nguyên tử Cl nhận 2 electron tạo thành ion âm
+[Đ] Liên kết trong NaCl là liên kết ion
+[S] Ở điều kiện thường, muối ăn là chất khí
+=> Cl có 7 electron lớp ngoài cùng nên nhận 1 electron tạo ion Cl^{–}.
+
+# Bài 7. Hoá trị và công thức hoá học
+
+== Hoá trị và công thức hoá học
+- Trong hợp chất cộng hoá trị, H luôn có hoá trị I, O có hoá trị II
+- Quy tắc hoá trị với A_{x}B_{y} (A hoá trị a, B hoá trị b): a . x = b . y
+- Phần trăm nguyên tố = khối lượng nguyên tố trong phân tử : khối lượng phân tử . 100%
+
+Câu 12. Hoá trị của S trong hợp chất SO2 là
+A. II
+B. VI
+*C. IV
+D. I
+=> Gọi hoá trị của S là a: a . 1 = II . 2, suy ra a = IV.
+
+Câu 13. Công thức hoá học của hợp chất tạo bởi Al (hoá trị III) và O (hoá trị II) là
+A. AlO
+B. Al3O2
+C. AlO3
+*D. Al2O3
+=> III . x = II . y nên x : y = 2 : 3.
+
+Câu 14. Phần trăm khối lượng của S trong SO2 là bao nhiêu %? (Biết S = 32; O = 16)
+Đáp án: 50 %
+=> 32 : (32 + 2 . 16) . 100% = 50%.
+
+Câu 15. Khí ammonia có trong nước tiểu ở chuồng trại và gây mùi khai, công thức hoá học là NH3. (Biết N = 14; H = 1)
+[Đ] Mỗi phân tử NH3 gồm 1 nguyên tử N và 3 nguyên tử H
+[Đ] Khối lượng phân tử của NH3 là 17 amu
+[S] NH3 là đơn chất
+[S] Trong NH3, nitrogen có hoá trị I
+=> NH3 gồm hai nguyên tố nên là hợp chất; N có hoá trị III.

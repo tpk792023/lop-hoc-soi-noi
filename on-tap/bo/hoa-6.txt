@@ -1,0 +1,143 @@
+TÊN: Hoá 6 – Ôn tập cuối học kì I
+
+# Bài 9. Sự đa dạng của chất
+
+== Vật thể và chất
+- Vật thể tự nhiên có sẵn trong tự nhiên; vật thể nhân tạo do con người làm ra
+- Vật thể được tạo nên từ chất
+- Tính chất vật lí: màu, mùi, thể, tính tan, nhiệt độ sôi
+- Tính chất hoá học: khả năng biến đổi thành chất mới
+
+Câu 1. Vật thể nào sau đây là vật thể nhân tạo?
+A. Dòng sông
+B. Cây lúa
+*C. Chiếc xuồng
+D. Con cá
+
+Câu 2. Tính chất nào của đường ăn là tính chất hoá học?
+A. Tan trong nước
+*B. Bị đun nóng mạnh thì cháy thành than
+C. Có vị ngọt
+D. Là chất rắn màu trắng
+=> Đường cháy thành than là biến đổi có tạo ra chất mới.
+
+# Bài 10. Các thể của chất và sự chuyển thể
+
+== Ba thể của chất và sự chuyển thể
+- Rắn: có hình dạng và thể tích xác định
+- Lỏng: có thể tích xác định, hình dạng theo vật chứa
+- Khí: không có hình dạng và thể tích xác định
+- Nóng chảy ↔ đông đặc; hoá hơi (bay hơi, sôi) ↔ ngưng tụ
+
+Câu 3. Quá trình chất chuyển từ thể rắn sang thể lỏng gọi là
+*A. nóng chảy
+B. đông đặc
+C. bay hơi
+D. ngưng tụ
+
+Câu 4. Để ly nước đá ngoài không khí, một lúc sau có giọt nước bám bên ngoài ly. Hiện tượng này là do
+A. nước trong ly thấm ra ngoài
+B. nước đá bay hơi
+C. nước bị đông đặc
+*D. hơi nước trong không khí ngưng tụ
+=> Hơi nước gặp thành ly lạnh thì ngưng tụ thành giọt nước lỏng.
+
+Câu 5. Ở điều kiện thường, nước đá tinh khiết nóng chảy ở bao nhiêu độ C?
+Đáp án: 0 °C | 0 độ C | 0 độ | không
+
+# Bài 11. Oxygen. Không khí
+
+== Oxygen và không khí
+- Oxygen là chất khí không màu, không mùi, ít tan trong nước
+- Oxygen cần cho sự hô hấp và sự cháy
+- Không khí: khoảng 21% oxygen, 78% nitrogen, 1% các khí khác (theo thể tích)
+- Bảo vệ không khí: trồng cây xanh, giảm khói bụi, không đốt rơm rạ bừa bãi
+
+Câu 6. Khí nào chiếm thể tích nhiều nhất trong không khí?
+A. Oxygen
+*B. Nitrogen
+C. Carbon dioxide
+D. Hơi nước
+
+Câu 7. Sau vụ lúa, một số hộ dân đốt rơm rạ ngoài đồng làm khói bay mù mịt.
+[Đ] Sự cháy của rơm rạ cần khí oxygen
+[S] Khói từ việc đốt rơm rạ làm không khí trong lành hơn
+[Đ] Có thể dùng rơm rạ để trồng nấm thay vì đem đốt
+[S] Oxygen chiếm khoảng 78% thể tích không khí
+=> Oxygen chiếm khoảng 21%, còn 78% là nitrogen.
+
+# Bài 12 – 15. Vật liệu, nguyên liệu, nhiên liệu, lương thực – thực phẩm
+
+== Phân biệt bốn nhóm
+- Vật liệu: dùng để làm ra vật dụng (kim loại, nhựa, gỗ, thuỷ tinh)
+- Nguyên liệu: vật liệu tự nhiên chưa qua chế biến (đá vôi, quặng, cát)
+- Nhiên liệu: cháy được, toả nhiệt và phát sáng (than, xăng, gas)
+- Lương thực chứa nhiều tinh bột (gạo, ngô); thực phẩm gồm thịt, cá, rau, quả
+
+Câu 8. Vật liệu nào dẫn điện tốt, thường dùng làm lõi dây điện?
+A. Nhựa
+B. Cao su
+C. Thuỷ tinh
+*D. Đồng
+
+Câu 9. Nguyên liệu chính để sản xuất vôi sống là
+A. cát
+*B. đá vôi
+C. quặng sắt
+D. đất sét
+
+Câu 10. Nhiên liệu nào sau đây là nhiên liệu hoá thạch?
+*A. Than đá
+B. Củi
+C. Rơm rạ
+D. Khí biogas
+
+Câu 11. Dãy nào sau đây chỉ gồm lương thực?
+A. Gạo, thịt, cá
+B. Rau, trứng, khoai lang
+*C. Gạo, ngô, khoai lang
+D. Sữa, ngô, tôm
+
+# Bài 16. Hỗn hợp các chất
+
+== Chất tinh khiết và hỗn hợp
+- Chất tinh khiết chỉ gồm một chất; hỗn hợp gồm hai hay nhiều chất trộn lẫn
+- Dung dịch: hỗn hợp đồng nhất (nước muối, nước đường)
+- Huyền phù: hạt rắn lơ lửng trong chất lỏng (nước phù sa)
+- Nhũ tương: giọt chất lỏng phân tán trong chất lỏng khác (dầu ăn lắc với nước)
+
+Câu 12. Chất nào sau đây là chất tinh khiết?
+A. Nước mắm
+B. Nước biển
+C. Nước khoáng
+*D. Nước cất
+
+Câu 13. Nước sông mùa lũ có nhiều hạt phù sa lơ lửng. Nước này thuộc loại
+A. dung dịch
+*B. huyền phù
+C. nhũ tương
+D. chất tinh khiết
+
+# Bài 17. Tách chất khỏi hỗn hợp
+
+== Ba cách tách chất thường gặp
+- Lọc: tách chất rắn không tan ra khỏi chất lỏng
+- Cô cạn: tách chất rắn tan, khó bay hơi ra khỏi dung dịch
+- Chiết: tách hai chất lỏng không tan vào nhau
+
+Câu 14. Để tách dầu ăn ra khỏi nước, ta dùng phương pháp
+A. lọc
+B. cô cạn
+*C. chiết
+D. dùng nam châm
+=> Dầu ăn không tan trong nước và nổi lên trên nên dùng phễu chiết.
+
+Câu 15. Muối ăn của bạn Hoa bị lẫn cát. Hoa cho hỗn hợp vào nước, khuấy đều rồi tìm cách lấy lại muối sạch.
+[Đ] Muối ăn tan trong nước, còn cát không tan
+[Đ] Dùng giấy lọc sẽ giữ lại được cát
+[Đ] Cô cạn phần nước lọc sẽ thu được muối ăn
+[S] Có thể dùng nam châm để hút cát ra khỏi muối
+=> Cát không bị nam châm hút. Thứ tự đúng: hoà tan, lọc, cô cạn.
+
+Câu 16. Phương pháp làm nước bay hơi hết để thu lại muối ăn từ nước muối có tên là gì?
+Đáp án: cô cạn | phương pháp cô cạn

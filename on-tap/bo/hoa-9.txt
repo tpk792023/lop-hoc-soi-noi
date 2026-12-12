@@ -1,0 +1,243 @@
+TÊN: Hoá 9 – Ôn tập cuối học kì I
+
+# Bài 22. Giới thiệu về hợp chất hữu cơ
+
+== Hợp chất hữu cơ
+- Là hợp chất của carbon, trừ CO, CO2, muối carbonate và một số chất khác
+- Hydrocarbon: chỉ gồm C và H (CH4, C2H4, C3H8)
+- Dẫn xuất của hydrocarbon: ngoài C còn có nguyên tố khác như O, N, Cl (C2H5OH, CH3COOH)
+- Trong hợp chất hữu cơ, carbon luôn có hoá trị IV
+
+Câu 1. Chất nào sau đây là hợp chất hữu cơ?
+A. CO2
+B. CaCO3
+*C. CH4
+D. CO
+=> CO, CO2 và muối carbonate chứa carbon nhưng là hợp chất vô cơ.
+
+Câu 2. Dãy nào sau đây chỉ gồm các hydrocarbon?
+*A. CH4, C2H4, C3H8
+B. CH4, C2H5OH, C2H6
+C. C2H4, CH3Cl, C3H6
+D. CH3COOH, CH4, C4H10
+=> Hydrocarbon chỉ chứa C và H. Dãy B, C, D đều có dẫn xuất của hydrocarbon.
+
+Câu 3. Trong hợp chất hữu cơ, nguyên tử carbon có hoá trị mấy?
+A. II
+B. III
+C. I
+*D. IV
+
+# Bài 23. Alkane
+
+== Alkane
+- Hydrocarbon mạch hở, chỉ có liên kết đơn
+- Công thức chung: C_{n}H_{2n+2} (n ≥ 1)
+- CH4 methane, C2H6 ethane, C3H8 propane, C4H10 butane
+- Cháy toả nhiều nhiệt, tạo CO2 và H2O nên dùng làm nhiên liệu
+
+Câu 4. Chất nào sau đây là alkane?
+A. C2H4
+*B. C3H8
+C. C2H5OH
+D. C3H6
+=> C3H8 ứng với công thức C_{n}H_{2n+2} khi n = 3.
+
+Câu 5. Một phân tử alkane có 4 nguyên tử carbon thì có bao nhiêu nguyên tử hydrogen?
+Đáp án: 10
+=> Số H = 2 . 4 + 2 = 10. Đó là butane C4H10.
+
+# Bài 24. Alkene
+
+== Alkene và ethylene
+- Hydrocarbon mạch hở, có một liên kết đôi C=C
+- Công thức chung: C_{n}H_{2n} (n ≥ 2)
+- Ethylene C2H4 làm mất màu nước bromine
+- Trùng hợp ethylene tạo polyethylene (PE) để làm túi, chai, màng bọc
+
+Câu 6. Để phân biệt khí methane và khí ethylene, người ta dùng
+A. nước cất
+B. quỳ tím
+C. dung dịch NaCl
+*D. nước bromine
+=> Ethylene có liên kết đôi nên làm mất màu nước bromine; methane thì không.
+
+Câu 7. Ethylene (C2H4) do trái cây chín sinh ra, giúp các trái xanh để gần mau chín hơn.
+[Đ] Phân tử ethylene có một liên kết đôi
+[Đ] Ethylene làm mất màu nước bromine
+[S] Đốt cháy hoàn toàn ethylene chỉ tạo ra CO2
+[Đ] Trùng hợp ethylene thu được polyethylene (PE)
+=> C2H4 + 3O2 → 2CO2 + 2H2O: ngoài CO2 còn có nước.
+
+# Bài 25. Nguồn nhiên liệu
+
+== Dầu mỏ, khí thiên nhiên và nhiên liệu
+- Khí thiên nhiên có thành phần chính là methane (CH4)
+- Dầu mỏ: chất lỏng sánh, không tan trong nước, nhẹ hơn nước
+- Dầu mỏ là hỗn hợp phức tạp, chủ yếu gồm nhiều hydrocarbon
+- Dùng nhiên liệu hiệu quả: đủ không khí, tăng diện tích tiếp xúc, giữ lửa vừa đủ
+
+Câu 8. Thành phần chính của khí thiên nhiên là
+A. ethylene
+*B. methane
+C. butane
+D. hydrogen
+
+Câu 9. Phát biểu nào sau đây về dầu mỏ là đúng?
+A. Dầu mỏ tan nhiều trong nước
+B. Dầu mỏ là một đơn chất
+*C. Dầu mỏ là hỗn hợp của nhiều hydrocarbon
+D. Dầu mỏ nặng hơn nước nên chìm xuống đáy biển
+=> Dầu nhẹ hơn nước và không tan, nên khi tràn dầu thì dầu loang trên mặt biển.
+
+Câu 10. Vào bếp và ngửi thấy mùi gas nồng nặc, em nên làm gì trước?
+A. Bật quạt điện để thổi bay khí gas
+B. Bật đèn để tìm chỗ rò
+C. Bật bếp để thử xem còn gas không
+*D. Khoá van bình gas, mở cửa, không bật tắt thiết bị điện
+=> Tia lửa điện khi bật hoặc tắt công tắc có thể làm gas cháy nổ.
+
+# Bài 26. Ethylic alcohol
+
+== Ethylic alcohol: C2H5OH
+- Chất lỏng không màu, tan vô hạn trong nước, có nhóm –OH
+- Độ cồn: số mL ethylic alcohol nguyên chất trong 100 mL hỗn hợp với nước
+- Cháy: C2H5OH + 3O2 → 2CO2 + 3H2O, toả nhiều nhiệt
+- Tác dụng với Na: 2C2H5OH + 2Na → 2C2H5ONa + H2
+- Điều chế: lên men tinh bột, hoặc cho ethylene cộng nước
+
+Câu 11. Cho mẩu sodium (Na) vào ethylic alcohol, khí thoát ra là
+*A. H2
+B. O2
+C. CO2
+D. CH4
+=> 2C2H5OH + 2Na → 2C2H5ONa + H2.
+
+Câu 12. Trong 500 mL cồn 70° có bao nhiêu mL ethylic alcohol nguyên chất?
+Đáp án: 350 mL
+=> V = 500 . 70 : 100 = 350 mL.
+
+Câu 13. Nhóm nguyên tử nào gây nên tính chất đặc trưng của ethylic alcohol?
+A. –COOH
+B. –CH3
+*C. –OH
+D. –C2H5
+
+Câu 14. Tủ thuốc của lớp có một chai cồn y tế ghi "Ethylic alcohol 70°".
+[Đ] Cồn này dùng để sát khuẩn ngoài da
+[S] Số 70° cho biết trong 100 mL cồn có 70 g ethylic alcohol
+[Đ] Cần để chai cồn xa ngọn lửa vì cồn dễ cháy
+[S] Có thể pha loãng cồn y tế để uống thay rượu
+=> Độ cồn tính theo thể tích: 70 mL trong 100 mL. Cồn y tế không được uống vì gây hại cho sức khoẻ.
+
+# Bài 27. Acetic acid
+
+== Acetic acid: CH3COOH
+- Chất lỏng không màu, vị chua, tan vô hạn trong nước, có nhóm –COOH
+- Giấm ăn là dung dịch acetic acid loãng, nồng độ 2 – 5%
+- Có tính acid: làm quỳ tím hoá đỏ; tác dụng với kim loại, base, oxide base, muối carbonate
+- Phản ứng ester hoá với ethylic alcohol tạo ethyl acetate có mùi thơm
+
+Câu 15. Dung dịch chất nào sau đây làm quỳ tím chuyển sang màu đỏ?
+A. Ethylic alcohol
+B. Glucose
+C. Saccharose
+*D. Acetic acid
+
+Câu 16. Có thể dùng giấm ăn để làm sạch cặn CaCO3 trong ấm đun nước vì
+A. giấm ăn làm cặn nóng chảy
+*B. acetic acid phản ứng với CaCO3 tạo muối tan
+C. cặn CaCO3 tan tốt trong nước nguội
+D. giấm ăn có mùi thơm
+=> 2CH3COOH + CaCO3 → (CH3COO)2Ca + CO2 + H2O.
+
+Câu 17. Cần bao nhiêu gam NaOH để phản ứng vừa đủ với 0,1 mol CH3COOH? (Biết Na = 23; O = 16; H = 1)
+Đáp án: 4 g | 4 gam
+=> CH3COOH + NaOH → CH3COONa + H2O; số mol NaOH = 0,1 mol; m = 0,1 . 40 = 4 g.
+
+Câu 18. Đun nóng ethylic alcohol với acetic acid (có H2SO4 đặc làm xúc tác) thu được chất có mùi thơm là
+*A. ethyl acetate
+B. ethylene
+C. glycerol
+D. polyethylene
+=> CH3COOH + C2H5OH ⇌ CH3COOC2H5 + H2O. Đây là phản ứng ester hoá.
+
+# Bài 28. Lipid
+
+== Lipid và chất béo
+- Chất béo là một loại lipid, có trong mỡ động vật và dầu thực vật
+- Chất béo là triester của glycerol và acid béo: (R–COO)3C3H5
+- Nhẹ hơn nước, không tan trong nước, tan trong xăng, benzene
+- Phản ứng xà phòng hoá: chất béo + NaOH → glycerol + muối của acid béo
+
+Câu 19. Chất béo tan tốt trong dung môi nào sau đây?
+A. Nước lạnh
+B. Nước nóng
+*C. Xăng
+D. Nước muối
+
+Câu 20. Đun chất béo với dung dịch NaOH thu được
+A. ethylic alcohol và muối của acid béo
+*B. glycerol và muối của acid béo
+C. glycerol và acetic acid
+D. glucose và muối của acid béo
+=> Muối của acid béo là thành phần chính của xà phòng.
+
+Câu 21. Để hạn chế béo phì, ta nên
+A. ăn nhiều đồ chiên, ít vận động
+B. bỏ hẳn chất béo trong mọi bữa ăn
+C. thay cơm bằng nước ngọt
+*D. ăn lượng chất béo hợp lí và tập thể dục đều
+=> Cơ thể vẫn cần chất béo để dự trữ năng lượng và hoà tan vitamin A, D, E, K.
+
+# Bài 29. Glucose và saccharose
+
+== Glucose và saccharose
+- Glucose C6H12O6: có nhiều trong quả nho chín
+- Glucose có phản ứng tráng bạc; lên men tạo ethylic alcohol
+- Saccharose C12H22O11: có nhiều trong mía, củ cải đường
+- Saccharose thuỷ phân tạo glucose và fructose; không tráng bạc
+
+Câu 22. Chất nào sau đây tham gia phản ứng tráng bạc?
+A. Saccharose
+*B. Glucose
+C. Cellulose
+D. Tinh bột
+=> Phản ứng tráng bạc dùng để phân biệt glucose với saccharose.
+
+Câu 23. Saccharose có nhiều nhất trong nguyên liệu nào sau đây?
+*A. Cây mía
+B. Hạt gạo
+C. Quả nho chín
+D. Sợi bông
+
+Câu 24. Một phân tử saccharose có bao nhiêu nguyên tử carbon?
+Đáp án: 12
+=> Công thức phân tử của saccharose là C12H22O11.
+
+# Bài 30. Tinh bột và cellulose
+
+== Tinh bột và cellulose
+- Công thức chung: (C6H10O5)_{n}
+- Tinh bột có nhiều trong gạo, ngô, khoai, sắn; cellulose có nhiều trong bông, gỗ, tre
+- Hồ tinh bột gặp iodine cho màu xanh tím
+- Thuỷ phân hoàn toàn tinh bột hoặc cellulose đều thu được glucose
+
+Câu 25. Nhỏ dung dịch iodine lên lát khoai lang mới cắt, thấy xuất hiện màu xanh tím. Điều này chứng tỏ khoai lang có chứa
+A. cellulose
+B. saccharose
+C. chất béo
+*D. tinh bột
+
+Câu 26. Thành phần chính của sợi bông là
+A. tinh bột
+B. glucose
+*C. cellulose
+D. chất béo
+
+Câu 27. Bạn Minh nhận thấy khi nhai kĩ cơm trắng thì có vị hơi ngọt.
+[Đ] Trong cơm có nhiều tinh bột
+[Đ] Vị ngọt xuất hiện do tinh bột bị thuỷ phân nhờ enzyme trong nước bọt
+[S] Thuỷ phân hoàn toàn tinh bột thu được saccharose
+[S] Cellulose cũng tạo màu xanh tím với dung dịch iodine như tinh bột
+=> Thuỷ phân hoàn toàn tinh bột thu được glucose. Cellulose không tạo màu xanh tím với iodine.

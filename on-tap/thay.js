@@ -1,0 +1,144 @@
+'use strict';
+const app = $('#app'), LINK = new URL('./', location.href).href;
+let khoi = kho.get('otKhoi') || 8, bo = null, buoc = [], i = 0, hien = new Set(), man = 'dau', loc = '';
+// Bảng điểm lưu trên máy này: {cuoi: id tin đã đọc, hs: {khoá: {name, lop, khoi, dau, cao, lan}}}
+let D = kho.get('otDiem') || { cuoi: 0, hs: {} }, mangLoi = false;
+
+function qr(text) {
+  const q = qrcode(0, 'M'); q.addData(text); q.make();
+  const n = q.getModuleCount(); let d = '';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x + 2} ${y + 2}h1v1h-1z`;
+  return `<svg viewBox="0 0 ${n + 4} ${n + 4}" shape-rendering="crispEdges" role="img" aria-label="Mã QR vào trang ôn tập"><path fill="#fff" d="M0 0h${n + 4}v${n + 4}H0z"/><path d="${d}"/></svg>`;
+}
+const gonLink = LINK.replace(/^https?:\/\//, '').replace(/\/$/, '');
+const diem = (a) => Math.round(a.got / a.total * 100) / 10;
+
+// ---------- Nhận bài ----------
+function nhan(m) {
+  if (!m || typeof m !== 'object' || !['vao', 'nop'].includes(m.k)) return;
+  const chu = (s, n) => typeof s === 'string' ? s.normalize('NFC').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n) : '';
+  const name = chu(m.name, 40), lop = chu(m.lop, 10).toUpperCase(), k = +m.khoi;
+  if (name.length < 2 || !lop || !BO[k]) return;
+  const key = lop + '|' + name.toLocaleLowerCase('vi'), h = D.hs[key] ||= { name, lop, khoi: k, dau: null, cao: null, lan: 0, mid: [] };
+  if (m.k !== 'nop' || h.mid.includes(m.mid)) return;
+  const { per, w } = m;
+  if (!Array.isArray(per) || !Array.isArray(w) || per.length !== w.length || !w.length || w.length > 200) return;
+  if (!w.every((x, j) => Number.isInteger(x) && x > 0 && x <= 10 && Number.isInteger(per[j]) && per[j] >= 0 && per[j] <= x)) return;
+  const tong = a => a.reduce((s, x) => s + x, 0), kq = { per, got: tong(per), total: tong(w) };
+  h.mid = [...h.mid, String(m.mid).slice(0, 40)].slice(-20); h.lan++; h.khoi = k;
+  h.dau ||= kq; if (!h.cao || kq.got / kq.total > h.cao.got / h.cao.total) h.cao = kq;
+}
+async function nghe() {
+  let moi = false;
+  try {
+    for (;;) {
+      const r = await fetch(`${MAY}${KENH}?since=${D.cuoi}`, { cache: 'no-store' }), j = await r.json();
+      if (!r.ok || !j.ok) throw 0;
+      for (const x of j.items) { let m = null; try { m = JSON.parse(x.m); } catch {} nhan(m); D.cuoi = Math.max(D.cuoi, x.id); moi = true; }
+      if (j.items.length < 200) break;
+    }
+    if (mangLoi) { mangLoi = false; moi = true; }
+  } catch { if (!mangLoi) { mangLoi = true; moi = true; } }
+  if (moi) { kho.set('otDiem', D); soLieu(); }
+  setTimeout(nghe, document.hidden ? 20000 : 5000);
+}
+const hocSinh = () => Object.entries(D.hs).map(([key, h]) => ({ key, ...h })).filter(h => h.khoi === khoi && (!loc || h.lop === loc));
+const cacLop = () => [...new Set(Object.values(D.hs).filter(h => h.khoi === khoi).map(h => h.lop))].sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
+const tenSau = (a, b) => a.lop.localeCompare(b.lop, 'vi', { numeric: true }) || a.name.split(' ').pop().localeCompare(b.name.split(' ').pop(), 'vi') || a.name.localeCompare(b.name, 'vi');
+
+// ---------- Màn hình ----------
+async function chonKhoi(k) {
+  khoi = k; kho.set('otKhoi', k);
+  if (loc && !cacLop().includes(loc)) loc = '';
+  bo = await taiBo(k); hien = new Set(); i = 0;
+  buoc = bo.bai.flatMap((b, n) => [...b.slides.map(s => ({ n, bai: b.ten, s })), ...b.questions.map(q => ({ n, bai: b.ten, q }))]);
+}
+const nut = (a, t, on) => `<button data-a="${a}" ${on ? 'aria-current="page"' : ''}>${t}</button>`;
+const khung = (san, chan) => `<div class="tc"><div class="thanh"><span class="ten">${esc(bo.name)}</span><span id="si"></span>${nut('qr', 'Mã QR')}${nut('dau', 'Trang đầu', man === 'dau')}${nut('noi', 'Nội dung', man === 'noi')}${nut('bang', 'Bảng điểm', man === 'bang')}${nut('full', 'Toàn màn hình')}</div><div class="san nen">${san}</div><div class="chan">${chan}</div></div>`;
+function vua() {
+  const s = $('.san'); if (!s || man === 'bang') return;
+  let k = 1; s.style.setProperty('--k', k);
+  while (s.scrollHeight > s.clientHeight + 1 && k > .5) s.style.setProperty('--k', k = +(k - .04).toFixed(2));
+}
+addEventListener('resize', vua);
+
+function ve() {
+  if (man === 'dau') app.innerHTML = khung(`<div class="pc"><div class="qr">${qr(LINK)}</div><div><h1>Quét mã để vào ôn tập</h1><p class="b">Wi-Fi nào hoặc 4G đều vào được. Hoặc gõ địa chỉ:</p><p class="dc">${esc(gonLink)}</p><p class="b">Nhập họ tên và lớp, đọc kiến thức, làm bài rồi bấm Nộp bài.</p><p class="b"><b id="so"></b></p><div class="khoi" role="group" aria-label="Chọn khối lớp đang dạy">${[6, 7, 8, 9].map(k => `<button class="nut ${k === khoi ? 'chinh' : ''}" data-khoi="${k}" aria-pressed="${k === khoi}">Lớp ${k}</button>`).join('')}</div></div></div>`,
+    `<span class="nhat">${bo.bai.length} bài, ${bo.count} câu hỏi</span><span class="gian"></span><button class="nut chinh" data-a="noi">Chiếu nội dung</button>`);
+  else if (man === 'noi') noiDung(); else bang();
+  soLieu(); vua();
+}
+function noiDung() {
+  const b = buoc[i], x = hien.has(i), q = b.q;
+  let san;
+  if (b.s) san = `<div class="kt"><div class="dau"><b>${esc(b.bai)}</b></div><h1>${fmt(b.s.title)}</h1><ul>${b.s.points.map(p => `<li><span>${fmt(p)}</span></li>`).join('')}</ul></div>`;
+  else {
+    let than;
+    if (q.type === 'tn') than = `<div class="luoi">${q.options.map((o, j) => `<div class="o ${x && j === q.answer ? 'dung' : ''}">${chuCai(j, x && j === q.answer)}<span class="nd">${fmt(o)}</span></div>`).join('')}</div>`;
+    else if (q.type === 'ds') than = `<div class="bang">${q.items.map((o, j) => `<div class="o">${x ? `<span class="kl ${o.v ? 'd' : 's'}">${o.v ? 'Đúng' : 'Sai'}</span>` : `<b class="kl nhat">${'abcdefgh'[j]})</b>`}<span>${fmt(o.t)}</span></div>`).join('')}</div>`;
+    else than = x ? `<div class="da lo">Đáp án: <b>${fmt(q.accepts[0])}</b></div>` : '<div class="da">Câu trả lời ngắn: các em tự tính rồi ghi kết quả</div>';
+    san = `<div class="ch"><div class="dau"><b>Câu ${q.id + 1}/${bo.count} · ${DANG[q.type]}</b><span class="nhat" id="tile"></span></div><p class="hoi">${fmt(q.q)}</p>${than}${x && q.explain ? `<p class="giai">${fmt(q.explain)}</p>` : ''}</div>`;
+  }
+  const cuoi = i === buoc.length - 1 && (x || !q);
+  app.innerHTML = khung(san, `<button class="nut" data-a="lui" ${i ? '' : 'disabled'}>Quay lại</button><select id="muc" aria-label="Chuyển đến bài">${bo.bai.map((y, n) => `<option value="${n}" ${n === b.n ? 'selected' : ''}>${esc(y.ten)}</option>`).join('')}</select><span class="nhat nho">Trang ${i + 1}/${buoc.length}</span><span class="gian"></span><button class="nut chinh" data-a="tiep">${q && !x ? 'Hiện đáp án' : cuoi ? 'Xem bảng điểm' : 'Tiếp theo'}</button>`);
+}
+function bang() {
+  app.innerHTML = khung(`<div class="kq"><section><div class="loc"><h2>Bảng điểm</h2><select id="locLop" aria-label="Chọn lớp"></select></div><div class="cuon"><table><thead><tr><th class="s">STT<th>Họ và tên<th>Lớp<th class="s">Điểm lần 1<th class="s">Cao nhất<th class="s">Số lần<th></tr></thead><tbody></tbody></table></div></section><section><h2>Câu cần ôn lại</h2><div class="cuon" id="kho"></div></section></div>`,
+    `<button class="nut do" data-a="xoa">Xoá bảng điểm</button><span class="gian"></span><button class="nut chinh" data-a="excel">Tải điểm (Excel)</button>`);
+}
+function soLieu() {
+  if (!bo || !$('#si')) return;
+  const hs = hocSinh(), nop = hs.filter(h => h.dau);
+  $('#si').textContent = mangLoi ? 'Mất mạng, đang thử lại' : `${nop.length}/${hs.length} em đã nộp`;
+  if ($('#so')) $('#so').textContent = hs.length ? `${hs.length} em đã vào, ${nop.length} em đã nộp bài` : '';
+  if ($('#tile')) {
+    const q = buoc[i].q, c = nop.filter(h => h.dau.per.length === bo.count);
+    $('#tile').textContent = hien.has(i) && c.length ? `${c.filter(h => h.dau.per[q.id] === DE.weight(q)).length}/${c.length} em làm đúng` : '';
+  }
+  if (man !== 'bang') return;
+  const ds = cacLop(); $('#locLop').innerHTML = `<option value="">Tất cả lớp ${khoi}</option>` + ds.map(l => `<option ${l === loc ? 'selected' : ''}>${esc(l)}</option>`).join('');
+  hs.sort(tenSau);
+  $('tbody').innerHTML = hs.map((h, n) => `<tr><td class="s">${n + 1}<td>${esc(h.name)}<td>${esc(h.lop)}${h.dau ? `<td class="s d">${so(diem(h.dau))}<td class="s">${so(diem(h.cao))}<td class="s">${h.lan}` : '<td class="s cho" colspan="3">Đang làm bài'}<td><button data-bo="${esc(h.key)}" title="Bỏ em này khỏi bảng" aria-label="Bỏ ${esc(h.name)} khỏi bảng">✕</button></tr>`).join('') || '<tr><td colspan="7">Chưa có em nào vào.</tr>';
+  $('#kho').innerHTML = kho_(nop).filter(x => x.pct < 100).slice(0, 10).map(x => `<button class="kho" data-cau="${x.q.id}"><b>${x.pct}%</b><span>Câu ${x.q.id + 1}. ${fmt(x.q.q)}</span></button>`).join('') || `<p style="padding:1em">${nop.length ? 'Các em làm đúng hết.' : 'Có bài nộp thì các câu nhiều em sai sẽ hiện ở đây.'}</p>`;
+}
+const kho_ = nop => { const c = nop.filter(h => h.dau.per.length === bo.count); return c.length ? tatCa(bo).map(q => ({ q, pct: Math.round(c.reduce((s, h) => s + h.dau.per[q.id], 0) / (c.length * DE.weight(q)) * 100) })).sort((a, b) => a.pct - b.pct) : []; };
+
+function excel() {
+  const hs = hocSinh().sort(tenSau), qs = tatCa(bo);
+  if (!hs.length) return alert('Chưa có em nào để xuất điểm.');
+  const f = taoExcel([
+    { name: 'Điểm', head: 3, widths: [6, 28, 9, 12, 12, 10, 12, ...qs.map(() => 7)], rows: [[bo.name + (loc ? ' – Lớp ' + loc : '')], ['Xuất lúc ' + new Date().toLocaleString('vi-VN')], ['STT', 'Họ và tên', 'Lớp', 'Điểm lần 1', 'Cao nhất', 'Số lần nộp', 'Số ý đúng', ...qs.map(q => 'Câu ' + (q.id + 1))], ...hs.map((h, n) => [n + 1, h.name, h.lop, ...(h.dau ? [diem(h.dau), diem(h.cao), h.lan, h.dau.got, ...h.dau.per] : ['Chưa nộp'])])] },
+    { name: 'Từng câu', head: 1, widths: [7, 90, 14], rows: [['Câu', 'Nội dung', 'Tỉ lệ đúng %'], ...kho_(hs.filter(h => h.dau)).sort((a, b) => a.q.id - b.q.id).map(x => [x.q.id + 1, x.q.q, x.pct])] },
+  ]);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = `diem-on-tap-hoa-${loc || khoi}.xlsx`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+const viec = {
+  dau: () => { man = 'dau'; ve(); }, noi: () => { man = 'noi'; ve(); }, bang: () => { man = 'bang'; ve(); }, excel,
+  full: () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(),
+  qr: () => { $('#qrTo').innerHTML = `<p class="dai">${esc(gonLink)}</p><div class="qr">${qr(LINK)}</div><button class="nut" style="margin-top:12px" autofocus>Đóng</button>`; $('#qrTo').showModal(); },
+  tiep: () => {
+    if (man === 'dau') man = 'noi'; else if (man !== 'noi') return;
+    else if (buoc[i].q && !hien.has(i)) hien.add(i); else if (i === buoc.length - 1) man = 'bang'; else i++;
+    ve();
+  },
+  lui: () => { if (man === 'bang') man = 'noi'; else if (man === 'noi' && i) i--; else man = 'dau'; ve(); },
+  xoa: () => { if (confirm('Xoá điểm của TẤT CẢ các lớp trên máy này? Thầy nhớ tải Excel trước, xoá rồi không lấy lại được.')) { D.hs = {}; kho.set('otDiem', D); loc = ''; ve(); } },
+};
+$('#qrTo').onclick = () => $('#qrTo').close();
+app.onclick = async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.a) viec[b.dataset.a]();
+  else if (b.dataset.khoi) { await chonKhoi(+b.dataset.khoi); ve(); }
+  else if (b.dataset.cau) { i = buoc.findIndex(x => x.q?.id === +b.dataset.cau); hien.delete(i); man = 'noi'; ve(); }
+  else if (b.dataset.bo && confirm('Bỏ em này khỏi bảng điểm?')) { delete D.hs[b.dataset.bo]; kho.set('otDiem', D); soLieu(); }
+};
+app.onchange = e => {
+  if (e.target.id === 'muc') { i = buoc.findIndex(b => b.n === +e.target.value); ve(); }
+  else if (e.target.id === 'locLop') { loc = e.target.value; soLieu(); }
+};
+addEventListener('keydown', e => {
+  if ($('#qrTo').open || e.repeat || e.ctrlKey || e.altKey || e.target.tagName === 'SELECT') return;
+  if ([' ', 'ArrowRight', 'PageDown'].includes(e.key)) { if (e.key === ' ' && e.target.tagName === 'BUTTON') return; e.preventDefault(); viec.tiep(); }
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); viec.lui(); }
+});
+chonKhoi(khoi).then(() => { ve(); nghe(); }, () => { app.innerHTML = '<p style="padding:40px;font-size:20px">Không tải được nội dung. Thầy kiểm tra mạng rồi tải lại trang.</p>'; });

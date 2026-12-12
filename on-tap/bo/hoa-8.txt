@@ -1,0 +1,221 @@
+TÊN: Hoá 8 – Ôn tập cuối học kì I
+
+# Bài 1. Sử dụng một số hoá chất, thiết bị cơ bản trong phòng thí nghiệm
+
+== An toàn khi dùng hoá chất
+- Đọc kĩ nhãn trước khi dùng; không dùng hoá chất mất nhãn
+- Không nếm, không ngửi trực tiếp, không cầm hoá chất bằng tay
+- Lấy chất rắn bằng thìa, chất lỏng bằng ống hút nhỏ giọt
+- Hoá chất dùng thừa không đổ trở lại bình chứa
+- Khi đun ống nghiệm, hướng miệng ống về phía không có người
+
+Câu 1. Khi đun nóng hoá chất trong ống nghiệm, cần hướng miệng ống nghiệm về phía nào?
+A. Về phía mình để dễ quan sát
+*B. Về phía không có người
+C. Về phía bạn cùng nhóm
+D. Về phía nào cũng được
+=> Chất lỏng nóng có thể bắn ra ngoài, nên miệng ống phải hướng về phía không có người.
+
+Câu 2. Dụng cụ nào dùng để lấy một lượng nhỏ chất lỏng?
+A. Kẹp gỗ
+B. Đũa thuỷ tinh
+C. Thìa thuỷ tinh
+*D. Ống hút nhỏ giọt
+=> Thìa dùng lấy chất rắn dạng bột; ống hút nhỏ giọt dùng lấy chất lỏng.
+
+# Bài 2. Phản ứng hoá học
+
+== Biến đổi vật lí và biến đổi hoá học
+- Biến đổi vật lí: không tạo chất mới (nước đá tan, hoà tan đường)
+- Biến đổi hoá học: có tạo chất mới (đốt than, sắt bị gỉ)
+- Dấu hiệu có chất mới: đổi màu, có khí, có kết tủa, toả nhiệt, phát sáng
+
+== Phản ứng hoá học
+- Là quá trình biến đổi chất này thành chất khác
+- Chỉ liên kết giữa các nguyên tử thay đổi; số nguyên tử mỗi nguyên tố giữ nguyên
+- Phản ứng toả nhiệt: giải phóng nhiệt ra môi trường (đốt than, đốt gas)
+- Phản ứng thu nhiệt: nhận nhiệt từ môi trường (nung đá vôi)
+
+Câu 3. Quá trình nào sau đây là biến đổi hoá học?
+A. Nước đá tan thành nước lỏng
+B. Hoà tan muối ăn vào nước
+*C. Đốt cháy than trong không khí
+D. Thổi thuỷ tinh thành bình hoa
+=> Than cháy tạo chất mới là carbon dioxide: C + O2 → CO2.
+
+Câu 4. Phản ứng nào sau đây là phản ứng thu nhiệt?
+*A. Nung đá vôi thành vôi sống
+B. Đốt cháy khí gas
+C. Đốt cháy than đá
+D. Đốt cháy cồn
+=> Phải cung cấp nhiệt liên tục thì đá vôi mới phân huỷ. Ba phản ứng đốt cháy đều toả nhiệt.
+
+Câu 5. Nhà bạn Lan bị mất điện, Lan thắp một cây nến (làm từ paraffin) và quan sát cây nến cháy.
+[Đ] Nến rắn chảy thành nến lỏng là biến đổi vật lí
+[Đ] Hơi nến cháy tạo carbon dioxide và hơi nước là biến đổi hoá học
+[S] Phản ứng cháy của nến là phản ứng thu nhiệt
+[S] Khi nến cháy, số nguyên tử của mỗi nguyên tố bị thay đổi
+=> Nến cháy toả nhiệt. Trong phản ứng hoá học, số nguyên tử mỗi nguyên tố luôn giữ nguyên.
+
+# Bài 3. Mol và tỉ khối chất khí
+
+== Mol và khối lượng mol
+- 1 mol chứa 6,022.10^23 nguyên tử hoặc phân tử chất đó
+- Khối lượng mol M (g/mol) có trị số bằng khối lượng nguyên tử, phân tử (amu)
+- Công thức: n = m : M, suy ra m = n . M
+
+== Thể tích mol và tỉ khối chất khí
+- Ở điều kiện chuẩn (25 °C, 1 bar), 1 mol khí bất kì chiếm 24,79 L
+- Công thức: V = n . 24,79
+- Tỉ khối của khí A so với khí B: d = M_{A} : M_{B}
+- So với không khí: d = M_{A} : 29. Nếu d < 1 thì khí A nhẹ hơn không khí
+
+Câu 6. Số mol có trong 8 g CuO là bao nhiêu? (Biết Cu = 64; O = 16)
+A. 0,01 mol
+B. 0,2 mol
+C. 1 mol
+*D. 0,1 mol
+=> M = 64 + 16 = 80 g/mol; n = 8 : 80 = 0,1 mol.
+
+Câu 7. Khí nào sau đây nhẹ hơn không khí? (Biết H = 1; C = 12; O = 16; S = 32)
+A. CO2
+*B. CH4
+C. O2
+D. SO2
+=> M của CH4 = 16 < 29. Ba khí còn lại có M lần lượt là 44, 32, 64, đều lớn hơn 29.
+
+Câu 8. Ở điều kiện chuẩn (25 °C, 1 bar), 0,2 mol khí O2 có thể tích bao nhiêu lít?
+Đáp án: 4,958 L | 4,96 L | 4,958 lít | 4,96 lít
+=> V = 0,2 . 24,79 = 4,958 L.
+
+Câu 9. Khối lượng của 0,25 mol NaOH là bao nhiêu gam? (Biết Na = 23; O = 16; H = 1)
+Đáp án: 10 g | 10 gam
+=> M = 23 + 16 + 1 = 40 g/mol; m = 0,25 . 40 = 10 g.
+
+# Bài 4. Dung dịch và nồng độ
+
+== Dung dịch, dung dịch bão hoà, độ tan
+- Dung dịch là hỗn hợp đồng nhất của chất tan và dung môi
+- Dung dịch bão hoà không thể hoà tan thêm chất tan ở nhiệt độ, áp suất xác định
+- Độ tan S: số gam chất tan trong 100 g nước để tạo dung dịch bão hoà
+- Công thức: S = m_{ct} : m_{nước} . 100
+- Đa số chất rắn có độ tan tăng khi nhiệt độ tăng
+
+== Nồng độ dung dịch
+- Nồng độ phần trăm: C% = m_{ct} : m_{dd} . 100%
+- Nhớ: m_{dd} = m_{ct} + m_{dm}
+- Nồng độ mol: C_{M} = n : V, trong đó V tính bằng lít
+- Đơn vị của nồng độ mol là mol/L (kí hiệu M)
+
+Câu 10. Dung dịch là gì?
+A. Hỗn hợp không đồng nhất của chất tan và dung môi
+B. Chất lỏng trong suốt, không màu
+*C. Hỗn hợp đồng nhất của chất tan và dung môi
+D. Hỗn hợp của hai chất lỏng bất kì
+=> Từ khoá cần nhớ: đồng nhất.
+
+Câu 11. Dung dịch không thể hoà tan thêm chất tan đó ở nhiệt độ, áp suất xác định được gọi là dung dịch gì?
+*A. Dung dịch bão hoà
+B. Dung dịch chưa bão hoà
+C. Dung dịch loãng
+D. Huyền phù
+=> Dung dịch còn hoà tan thêm được chất tan là dung dịch chưa bão hoà.
+
+Câu 12. Ở 25 °C, 50 g nước hoà tan tối đa 18 g muối ăn. Độ tan của muối ăn ở nhiệt độ này là bao nhiêu?
+A. 18 g/100 g nước
+B. 9 g/100 g nước
+C. 68 g/100 g nước
+*D. 36 g/100 g nước
+=> S = 18 : 50 . 100 = 36 g/100 g nước.
+
+Câu 13. Hoà tan 20 g đường vào 80 g nước. Nồng độ phần trăm của dung dịch thu được là bao nhiêu %?
+Đáp án: 20 %
+=> Khối lượng dung dịch = 20 + 80 = 100 g; C% = 20 : 100 . 100% = 20%. Không lấy 20 : 80.
+
+Câu 14. Hoà tan 0,5 mol NaCl vào nước, thu được 250 mL dung dịch. Nồng độ mol của dung dịch là bao nhiêu?
+A. 0,002 M
+*B. 2 M
+C. 0,125 M
+D. 0,5 M
+=> Đổi 250 mL = 0,25 L; nồng độ mol = 0,5 : 0,25 = 2 M.
+
+Câu 15. Trong 200 g dung dịch NaCl 0,9% có bao nhiêu gam NaCl?
+Đáp án: 1,8 g | 1,8 gam
+=> m = 200 . 0,9 : 100 = 1,8 g.
+
+Câu 16. Bạn An pha 500 g nước muối 0,9% từ muối ăn (NaCl) và nước để súc miệng.
+[Đ] Bạn An cần dùng 4,5 g NaCl
+[S] Bạn An cần dùng 500 g nước
+[Đ] Trong dung dịch này, nước là dung môi
+[S] Khi cho thêm nước vào, nồng độ phần trăm của dung dịch tăng lên
+=> NaCl: 500 . 0,9 : 100 = 4,5 g; nước: 500 – 4,5 = 495,5 g. Thêm nước thì dung dịch loãng đi.
+
+Câu 17. Để đường phèn tan nhanh hơn trong nước, cách nào sau đây phù hợp?
+A. Để nguyên cục đường, dùng nước lạnh
+B. Nghiền nhỏ đường, dùng nước đá
+*C. Nghiền nhỏ đường, dùng nước nóng và khuấy đều
+D. Để nguyên cục đường, không khuấy
+=> Ba cách làm chất rắn tan nhanh: nghiền nhỏ, đun nóng, khuấy.
+
+# Bài 5. Định luật bảo toàn khối lượng và phương trình hoá học
+
+== Định luật bảo toàn khối lượng
+- Tổng khối lượng sản phẩm bằng tổng khối lượng chất phản ứng
+- Phản ứng A + B → C + D thì m_{A} + m_{B} = m_{C} + m_{D}
+- Lí do: số nguyên tử mỗi nguyên tố không đổi nên tổng khối lượng không đổi
+
+== Lập phương trình hoá học
+- Bước 1: Viết sơ đồ phản ứng với đúng công thức các chất
+- Bước 2: Đặt hệ số để số nguyên tử mỗi nguyên tố hai vế bằng nhau
+- Bước 3: Viết phương trình hoá học hoàn chỉnh
+- Không được sửa chỉ số trong công thức: 2H2O khác với H4O2
+
+Câu 18. Trong một phản ứng hoá học, tổng khối lượng các chất sản phẩm
+A. lớn hơn tổng khối lượng các chất phản ứng
+B. nhỏ hơn tổng khối lượng các chất phản ứng
+C. luôn bằng khối lượng của một chất phản ứng
+*D. bằng tổng khối lượng các chất phản ứng
+=> Đây là nội dung định luật bảo toàn khối lượng.
+
+Câu 19. Đốt cháy hết 2,4 g Mg trong khí O2, thu được 4 g MgO. Khối lượng O2 đã phản ứng là bao nhiêu gam?
+Đáp án: 1,6 g | 1,6 gam
+=> Khối lượng O2 = 4 – 2,4 = 1,6 g.
+
+Câu 20. Phương trình hoá học nào sau đây viết đúng?
+A. H2 + O2 → H2O
+*B. 2H2 + O2 → 2H2O
+C. H2 + O → H2O
+D. 2H2 + O2 → H4O2
+=> Câu A chưa cân bằng, câu C sai công thức khí oxygen, câu D sai công thức của nước.
+
+Câu 21. Cho sơ đồ: Al + O2 → Al2O3. Các hệ số thích hợp lần lượt là
+*A. 4; 3; 2
+B. 2; 3; 1
+C. 4; 2; 3
+D. 2; 3; 2
+=> 4Al + 3O2 → 2Al2O3: mỗi vế có 4 Al và 6 O.
+
+Câu 22. Cân bằng sơ đồ Fe + O2 → Fe3O4 với các hệ số nguyên nhỏ nhất. Tổng các hệ số (kể cả hệ số 1) bằng bao nhiêu?
+Đáp án: 6
+=> 3Fe + 2O2 → Fe3O4, tổng hệ số = 3 + 2 + 1 = 6.
+
+Câu 23. Trong phản ứng N2 + 3H2 → 2NH3, tỉ lệ số phân tử N2 : H2 : NH3 là
+A. 1 : 2 : 3
+B. 3 : 1 : 2
+*C. 1 : 3 : 2
+D. 2 : 3 : 1
+=> Tỉ lệ số phân tử đúng bằng tỉ lệ các hệ số.
+
+Câu 24. Cho phản ứng: Zn + x HCl → ZnCl2 + H2. Giá trị của x là
+A. 1
+B. 3
+C. 4
+*D. 2
+=> Vế phải có 2 Cl và 2 H nên cần 2HCl.
+
+Câu 25. Người ta nung 10 g đá vôi (chỉ chứa CaCO3) đến khi phân huỷ hết, thu được 5,6 g vôi sống CaO và khí CO2 bay ra.
+[Đ] Phương trình CaCO3 → CaO + CO2 đã cân bằng
+[Đ] Khối lượng khí CO2 bay ra là 4,4 g
+[S] Chất rắn nhẹ đi vì một số nguyên tử đã biến mất
+[S] Tổng khối lượng sản phẩm nhỏ hơn 10 g
+=> CO2: 10 – 5,6 = 4,4 g. Chất rắn nhẹ đi vì khí CO2 thoát ra, các nguyên tử không mất đi.

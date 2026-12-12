@@ -1,0 +1,30 @@
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Tự hạ chỉ số công thức hoá học: H2SO4, Ca(OH)2, (CH3COO)2Ca; số mũ: 10^23, Na^{+}; chỉ số: C_{M}
+const NT = '(?:He|Li|Be|Ne|Na|Mg|Al|Si|Cl|Ar|Ca|Cr|Mn|Fe|Ni|Cu|Zn|Br|Ag|Ba|Hg|Pb|Sn|Au|H|B|C|N|O|F|P|S|K|I|R)';
+const CT = new RegExp(`(?:${NT}\\d*|\\((?:${NT}\\d*|[–=-])+\\)\\d*)+(?![\\p{Ll}])`, 'gu');
+function fmt(s) {
+  return esc(s)
+    .replace(CT, (t, i, all) => /\p{L}/u.test(all[i - 1] || '') ? t : t.replace(/([A-Za-z)])(\d+)/g, '$1<sub>$2</sub>'))
+    .replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>').replace(/\^([+-]?\d+)/g, '<sup>$1</sup>')
+    .replace(/_\{([^}]*)\}/g, '<sub>$1</sub>');
+}
+const so = x => String(x).replace('.', ',');
+const KHOANH = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M62 8C30 0 6 24 8 52c2 30 28 44 52 40 26-4 38-28 32-52C86 18 62 6 38 12"/></svg>';
+const chuCai = (i, khoanh) => `<span class="chu-cai">${'ABCDEF'[i]}${khoanh ? KHOANH : ''}</span>`;
+
+// Bài nộp đi qua máy chủ lớp học của thầy (kênh /tug), nên khác Wi-Fi hay 4G đều được
+const MAY = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? '/tug/' : 'https://oxide-lop.phuockhai79.workers.dev/tug/';
+const KENH = 'ontap-hk1-2627';
+const BO = { 6: 'hoa-6', 7: 'hoa-7', 8: 'hoa-8', 9: 'hoa-9' };
+async function taiBo(khoi) {
+  const r = await fetch('bo/' + BO[khoi] + '.txt', { cache: 'no-cache' });
+  if (!r.ok) throw new Error('Không tải được nội dung');
+  return DE.parse(await r.text()).set;
+}
+const kho = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const maMoi = () => Array.from(crypto.getRandomValues(new Uint8Array(9)), b => b.toString(36).padStart(2, '0')).join('');
+const DANG = { tn: 'Nhiều lựa chọn', ds: 'Đúng/Sai', tln: 'Trả lời ngắn' };
+const tatCa = set => set.bai.flatMap(b => b.questions);

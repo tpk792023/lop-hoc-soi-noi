@@ -1,0 +1,108 @@
+'use strict';
+const app = $('#app'), KEY = 'otHk1';
+let em = kho.get(KEY), bo = null, dangGui = false;
+const luu = () => kho.set(KEY, em);
+const khoiCua = lop => (String(lop).match(/^\s*(?:lớp\s*)?([6-9])/i) || [])[1];
+const gon = s => s.normalize('NFC').replace(/\s+/g, ' ').trim();
+
+function vao(loi = '') {
+  $('#dau').hidden = $('#bai').hidden = true;
+  app.innerHTML = `<form class="vao" novalidate><div><h1>Ôn tập cuối học kì I</h1><p class="phu">Khoa học tự nhiên, phân môn Hoá</p></div>
+    <label>Họ và tên<input name="name" maxlength="40" autocomplete="name" value="${esc(em?.name || '')}"></label>
+    <label>Lớp<input name="lop" maxlength="10" autocapitalize="characters" autocomplete="off" placeholder="Ví dụ: 8A1" value="${esc(em?.lop || '')}"></label>
+    <p class="loi" role="alert">${esc(loi)}</p><button class="nut chinh">Vào ôn tập</button></form>`;
+  $('form').onsubmit = e => {
+    e.preventDefault();
+    const f = e.target, name = gon(f.name.value), lop = gon(f.lop.value).toUpperCase().replace(/^LỚP\s*/, '').replace(/\s/g, ''), khoi = khoiCua(lop);
+    if (name.length < 2) return void ($('.loi').textContent = 'Em nhập họ và tên nhé.');
+    if (!khoi) return void ($('.loi').textContent = 'Em nhập lớp từ 6 đến 9, ví dụ 8A1.');
+    em = { id: maMoi(), name, lop, khoi, p: 0, ans: {}, lan: 0, kq: null, cho: [] };
+    guiTin({ k: 'vao' }); mo();
+  };
+}
+
+// Hàng chờ gửi: mất mạng thì giữ lại, có mạng gửi tiếp
+function guiTin(m) { em.cho.push({ ...m, mid: maMoi(), id: em.id, name: em.name, lop: em.lop, khoi: em.khoi }); luu(); xaHang(); }
+async function xaHang() {
+  if (dangGui || !em?.cho.length) return;
+  dangGui = true; const cua = em;
+  while (cua.cho.length && cua === em) {
+    try {
+      const r = await fetch(MAY + KENH, { method: 'POST', body: JSON.stringify(cua.cho[0]) }), j = await r.json();
+      if (!r.ok || !j.ok) throw 0;
+      cua.cho.shift(); luu(); trangThai();
+    } catch { trangThai(); await new Promise(r => setTimeout(r, 4000)); }
+  }
+  dangGui = false; if (em?.cho.length) xaHang();
+}
+addEventListener('online', xaHang);
+function trangThai() {
+  const t = $('.luu'); if (!t) return;
+  const con = em.cho.some(m => m.k === 'nop');
+  t.textContent = con ? 'Đang gửi điểm cho thầy, em đừng tắt trang này…' : 'Đã gửi điểm cho thầy.'; t.classList.toggle('hong', con);
+}
+
+async function mo() {
+  app.innerHTML = '<p class="cho">Đang mở nội dung ôn tập…</p>';
+  try { bo = await taiBo(em.khoi); } catch { app.innerHTML = '<div class="cho"><p>Không tải được nội dung. Em kiểm tra mạng nhé.</p><button class="nut" style="margin-top:16px">Thử lại</button></div>'; $('button', app).onclick = mo; return; }
+  xaHang(); em.kq ? ketQua() : trang();
+}
+
+const daLam = q => { const v = em.ans[q.id]; return v != null && v !== '' && DE.complete(q, v); };
+function tienDo() {
+  const qs = tatCa(bo);
+  $('#dau').hidden = $('#bai').hidden = false;
+  $('#ten').textContent = `${em.name} – ${em.lop}`; $('#tien').textContent = `Đã làm ${qs.filter(daLam).length}/${qs.length}`;
+  bo.bai.forEach((b, i) => { const n = $(`#bai [data-p="${i}"]`); n?.classList.toggle('du', b.questions.every(daLam)); });
+}
+const giai = s => s.explain ? `<p class="giai">${fmt(s.explain)}</p>` : '';
+function phuongAn(q, m, xong) {
+  if (q.type === 'tn') return q.options.map((o, i) => { const c = xong ? (i === q.answer ? 'dung' : i === m ? 'sai' : '') : i === m ? 'chon' : ''; return `<button type="button" class="pa ${c}" data-i="${i}" ${xong ? 'disabled' : `aria-pressed="${i === m}"`}>${chuCai(i, i === m || (xong && i === q.answer))}<span>${fmt(o)}</span></button>`; }).join('');
+  if (q.type === 'ds') return q.items.map((o, i) => xong
+    ? `<div class="y ${m && m[i] === o.v ? 'dung' : 'sai'}">${fmt(o.t)}<br>Đáp án: <b>${o.v ? 'Đúng' : 'Sai'}</b> · em chọn: ${!m || m[i] == null ? 'chưa chọn' : m[i] ? 'Đúng' : 'Sai'}</div>`
+    : `<div class="y" role="group">${fmt(o.t)}<div class="hai"><button type="button" data-y="${i}" data-v="1" aria-pressed="${!!m && m[i] === true}">Đúng</button><button type="button" data-y="${i}" data-v="0" aria-pressed="${!!m && m[i] === false}">Sai</button></div></div>`).join('');
+  return xong ? `<div class="y">Đáp án: <b>${fmt(q.accepts[0])}</b><br>Em trả lời: ${m ? esc(m) : 'chưa trả lời'}</div>`
+    : `<input maxlength="80" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Câu trả lời" placeholder="Nhập câu trả lời" value="${esc(m || '')}">`;
+}
+
+function trang() {
+  const p = em.p = Math.min(em.p, bo.bai.length - 1), b = bo.bai[p], cuoi = p === bo.bai.length - 1;
+  const nhan = t => (t.match(/^Bài\s*[\d–\- ]*\d/) || [t.slice(0, 14)])[0];
+  $('#bai').innerHTML = bo.bai.map((x, i) => `<button data-p="${i}" ${i === p ? 'aria-current="page"' : ''}>${esc(nhan(x.ten))}</button>`).join('');
+  $('#bai').onclick = e => { const n = e.target.closest('button'); if (n) sang(+n.dataset.p); };
+  app.innerHTML = `<h1>${esc(b.ten)}</h1>${b.slides.map(s => `<section class="the"><h2>${fmt(s.title)}</h2><ul>${s.points.map(x => `<li>${fmt(x)}</li>`).join('')}</ul></section>`).join('')}
+    ${b.questions.map(q => `<section class="cau" data-q="${q.id}"><p class="dong">Câu ${q.id + 1} · ${DANG[q.type]}</p><p class="hoi">${fmt(q.q)}</p><div class="tl">${phuongAn(q, em.ans[q.id])}</div></section>`).join('')}
+    <div class="nuts">${cuoi ? '<button class="nut chinh" data-nop>Nộp bài</button>' : '<button class="nut chinh" data-sang="1">Sang bài tiếp theo</button>'}${p ? '<button class="nut" data-sang="-1">Về bài trước</button>' : ''}</div>`;
+  tienDo(); scrollTo(0, 0); $('#bai [aria-current]').scrollIntoView({ inline: 'center', block: 'nearest' });
+}
+const sang = p => { em.p = p; em.kq = null; luu(); trang(); };
+app.addEventListener('click', e => {
+  const n = e.target.closest('button'); if (!n || !bo) return;
+  if (n.dataset.sang) return sang(em.p + +n.dataset.sang);
+  if (n.hasAttribute('data-nop')) return nop();
+  if (n.hasAttribute('data-lai')) { em.ans = {}; em.p = 0; em.kq = null; luu(); return trang(); }
+  if (n.hasAttribute('data-doi')) { if (confirm('Thoát để bạn khác dùng máy này?')) { em = null; kho.set(KEY, null); vao(); } return; }
+  const c = n.closest('.cau'); if (!c) return;
+  const q = tatCa(bo)[+c.dataset.q];
+  if (n.dataset.i) { em.ans[q.id] = +n.dataset.i; $('.tl', c).innerHTML = phuongAn(q, em.ans[q.id]); $(`[data-i="${n.dataset.i}"]`, c).focus(); }
+  else if (n.dataset.y) { const m = em.ans[q.id] || q.items.map(() => null); m[+n.dataset.y] = n.dataset.v === '1'; em.ans[q.id] = m; $$('button', n.parentNode).forEach(x => x.setAttribute('aria-pressed', x === n)); }
+  luu(); tienDo();
+});
+app.addEventListener('input', e => { const c = e.target.closest('.cau'); if (c) { em.ans[+c.dataset.q] = e.target.value.trim(); luu(); tienDo(); } });
+
+function nop() {
+  const qs = tatCa(bo), con = qs.filter(q => !daLam(q));
+  if (con.length && !confirm(`Em còn ${con.length} câu chưa làm xong (câu ${con.slice(0, 8).map(q => q.id + 1).join(', ')}${con.length > 8 ? '…' : ''}). Vẫn nộp bài?`)) return;
+  const per = qs.map(q => DE.grade(q, em.ans[q.id])), w = qs.map(DE.weight), tong = a => a.reduce((s, x) => s + x, 0);
+  em.lan++; em.kq = { per, got: tong(per), total: tong(w) };
+  guiTin({ k: 'nop', lan: em.lan, per, w }); ketQua();
+}
+function ketQua() {
+  const { per, got, total } = em.kq, qs = tatCa(bo);
+  tienDo(); $('#bai').hidden = true;
+  app.innerHTML = `<div class="diem"><p>Điểm lần ${em.lan}</p><b>${so(Math.round(got / total * 100) / 10)}</b><p>Đúng ${got}/${total} ý</p><p class="luu" role="status"></p></div>
+    <h2>Xem lại bài làm</h2>${qs.map((q, i) => { const w = DE.weight(q); return `<details class="${per[i] === w ? 'dat' : ''}"><summary>Câu ${i + 1}: <span>${per[i] === w ? 'Đúng' : per[i] ? `Đúng ${per[i]}/${w} ý` : 'Chưa đúng'}</span></summary><div><p class="hoi">${fmt(q.q)}</p>${phuongAn(q, em.ans[i], true)}${giai(q)}</div></details>`; }).join('')}
+    <div class="nuts"><button class="nut chinh" data-lai>Làm lại từ đầu</button><button class="nut" data-doi>Bạn khác dùng máy này</button></div>`;
+  trangThai(); scrollTo(0, 0);
+}
+em?.id ? mo() : vao();
