@@ -9,7 +9,7 @@ function fmt(s) {
   return esc(s)
     .replace(CT, (t, i, all) => /\p{L}/u.test(all[i - 1] || '') ? t : t.replace(/([A-Za-z)])(\d+)/g, '$1<sub>$2</sub>'))
     .replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>').replace(/\^([+-]?\d+)/g, '<sup>$1</sup>')
-    .replace(/_\{([^}]*)\}/g, '<sub>$1</sub>');
+    .replace(/_\{([^}]*)\}/g, (_, x) => '<sub>' + x.replace(/<\/?su[bp]>/g, '') + '</sub>');
 }
 const so = x => String(x).replace('.', ',');
 const KHOANH = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M62 8C30 0 6 24 8 52c2 30 28 44 52 40 26-4 38-28 32-52C86 18 62 6 38 12"/></svg>';

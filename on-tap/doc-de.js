@@ -5,11 +5,12 @@ const LABEL = { tn: 'Nhiều lựa chọn', ds: 'Đúng/Sai', tln: 'Trả lời 
 
 function parse(text) {
   const set = { name: '', bai: [] }, errors = [];
-  let bai = null, slide = null, q = null;
+  let bai = null, slide = null, q = null, tl = null, giai = false;
   const err = (line, msg) => errors.push({ line, msg });
-  const needBai = () => bai || (set.bai.push(bai = { ten: 'Ôn tập', slides: [], questions: [] }), bai);
+  const needBai = () => bai || (set.bai.push(bai = { ten: 'Ôn tập', slides: [], questions: [], tl: [] }), bai);
 
   const closeQ = () => {
+    tl = null;
     if (!q) return;
     const { line, opts, items, ans } = q;
     const out = { q: q.q.trim(), explain: q.explain.trim() };
@@ -42,11 +43,16 @@ function parse(text) {
       closeQ(); needBai().slides.push(slide = { title: m[1].replace(/\s*=+$/, ''), points: [] }); return;
     }
     if ((m = s.match(/^#\s*(.+)$/))) {
-      closeQ(); slide = null; set.bai.push(bai = { ten: m[1], slides: [], questions: [] }); return;
+      closeQ(); slide = null; set.bai.push(bai = { ten: m[1], slides: [], questions: [], tl: [] }); return;
     }
     if ((m = s.match(/^Câu(?:\s+hỏi)?(?:\s*\d+)?\s*[.:)]\s*(.*)$/i))) {
       closeQ(); slide = null; q = { line: n, q: m[1], opts: [], items: [], ans: '', explain: '' }; return;
     }
+    // Bài tập tự luận: làm vào vở, có lời giải, không chấm máy
+    if ((m = s.match(/^Bài tập(?:\s*\d+)?\s*[.:]\s*(.+)$/i))) {
+      closeQ(); slide = null; giai = false; needBai().tl.push(tl = { de: m[1], y: [], giai: [] }); return;
+    }
+    if (tl) { if (/^Lời giải\s*:?$/i.test(s)) giai = true; else (giai ? tl.giai : tl.y).push(s); return; }
     if (q) {
       if ((m = s.match(/^\[\s*([ĐDS])\s*\]\s*(.+)$/i))) { q.items.push({ t: m[2], v: m[1].toUpperCase() !== 'S' }); return; }
       if ((m = s.match(/^(\*?)\s*([A-F])\s*[.)]\s*(.*)$/)) && m[2].charCodeAt(0) - 65 === q.opts.length) {
@@ -76,7 +82,9 @@ function parse(text) {
   if (!set.name) set.name = 'Bộ câu hỏi chưa đặt tên';
   let id = 0;
   set.bai.forEach(b => b.questions.forEach(x => { x.id = id++; }));
-  set.count = id;
+  set.count = id; let t = 0;
+  set.bai.forEach(b => b.tl.forEach(x => { x.no = ++t; }));
+  set.countTl = t;
   return { set, errors };
 }
 

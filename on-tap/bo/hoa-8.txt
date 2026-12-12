@@ -382,3 +382,53 @@ Câu 51. Trên đĩa cân điện tử có hai cốc đựng dung dịch Na2CO3 
 [Đ] Số chỉ của cân trước và sau phản ứng bằng nhau
 [S] Tổng khối lượng tăng lên vì có thêm chất kết tủa
 => Chất kết tủa do các chất ban đầu tạo thành nên tổng khối lượng không đổi.
+
+Bài tập 1. Bình gas gia đình có chứa propane (C3H8). Khi cháy, propane tác dụng với khí oxygen (O2) tạo thành khí carbon dioxide (CO2) và nước (H2O).
+a) Lập phương trình hoá học của phản ứng.
+b) Cho biết tỉ lệ số phân tử của các chất trong phản ứng.
+c) Đốt cháy hoàn toàn 11 g propane cần 40 g khí oxygen, thu được 33 g khí carbon dioxide và m gam nước. Tính m.
+Lời giải:
+a) C3H8 + 5O2 → 3CO2 + 4H2O
+b) Số phân tử C3H8 : O2 : CO2 : H2O = 1 : 5 : 3 : 4
+c) Theo định luật bảo toàn khối lượng: m_{C3H8} + m_{O2} = m_{CO2} + m_{H2O}
+Suy ra m = 11 + 40 – 33 = 18 (g)
+
+Bài tập 2. Dây nhôm (Al) cháy sáng trong khí oxygen (O2) tạo thành aluminium oxide (Al2O3).
+a) Lập phương trình hoá học của phản ứng.
+b) Cho biết tỉ lệ giữa số nguyên tử Al và số phân tử của các chất còn lại trong phản ứng.
+c) Đốt cháy hết 5,4 g nhôm, thu được 10,2 g aluminium oxide. Tính khối lượng khí oxygen đã phản ứng.
+Lời giải:
+a) 4Al + 3O2 → 2Al2O3
+b) Số nguyên tử Al : số phân tử O2 : số phân tử Al2O3 = 4 : 3 : 2
+c) Theo định luật bảo toàn khối lượng: m_{Al} + m_{O2} = m_{Al2O3}
+Suy ra m_{O2} = 10,2 – 5,4 = 4,8 (g)
+
+Bài tập 3. Để thu được sắt, người ta cho khí hydrogen (H2) tác dụng với iron(III) oxide (Fe2O3) nung nóng. Sản phẩm là sắt (Fe) và hơi nước (H2O).
+a) Lập phương trình hoá học của phản ứng.
+b) Cho biết tỉ lệ số phân tử Fe2O3 và số phân tử H2 trong phản ứng.
+c) Cho 16 g Fe2O3 phản ứng vừa đủ với 0,6 g khí hydrogen, thu được 11,2 g sắt. Tính khối lượng nước tạo thành.
+Lời giải:
+a) Fe2O3 + 3H2 → 2Fe + 3H2O
+b) Số phân tử Fe2O3 : số phân tử H2 = 1 : 3
+c) Theo định luật bảo toàn khối lượng: m_{Fe2O3} + m_{H2} = m_{Fe} + m_{H2O}
+Suy ra m_{H2O} = 16 + 0,6 – 11,2 = 5,4 (g)
+
+Bài tập 4. Khi nướng bánh, bột nở chứa sodium hydrogencarbonate (NaHCO3) bị nhiệt phân huỷ thành sodium carbonate (Na2CO3), khí carbon dioxide (CO2) và hơi nước (H2O), làm bánh phồng xốp.
+a) Lập phương trình hoá học của phản ứng.
+b) Cho biết tỉ lệ số phân tử của các chất trong phản ứng.
+c) Phân huỷ hết 16,8 g NaHCO3, thu được 10,6 g Na2CO3 và 1,8 g nước. Tính khối lượng khí carbon dioxide sinh ra.
+Lời giải:
+a) 2NaHCO3 → Na2CO3 + CO2 + H2O
+b) Số phân tử NaHCO3 : Na2CO3 : CO2 : H2O = 2 : 1 : 1 : 1
+c) Theo định luật bảo toàn khối lượng: m_{NaHCO3} = m_{Na2CO3} + m_{CO2} + m_{H2O}
+Suy ra m_{CO2} = 16,8 – 10,6 – 1,8 = 4,4 (g)
+
+Bài tập 5. Trong giờ thực hành, nhóm bạn An cho kẽm (Zn) tác dụng với dung dịch hydrochloric acid (HCl), thu được zinc chloride (ZnCl2) và khí hydrogen (H2).
+a) Lập phương trình hoá học của phản ứng.
+b) Cho biết tỉ lệ số phân tử HCl và số phân tử H2 trong phản ứng.
+c) Cho 6,5 g kẽm phản ứng hết với 7,3 g HCl, thu được 13,6 g ZnCl2. Tính khối lượng khí hydrogen thoát ra.
+Lời giải:
+a) Zn + 2HCl → ZnCl2 + H2
+b) Số phân tử HCl : số phân tử H2 = 2 : 1
+c) Theo định luật bảo toàn khối lượng: m_{Zn} + m_{HCl} = m_{ZnCl2} + m_{H2}
+Suy ra m_{H2} = 6,5 + 7,3 – 13,6 = 0,2 (g)

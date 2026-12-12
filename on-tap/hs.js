@@ -75,6 +75,7 @@ function trang() {
   $('#bai').onclick = e => { const n = e.target.closest('button'); if (n) sang(+n.dataset.p); };
   app.innerHTML = `<h1>${esc(b.ten)}</h1>${b.slides.map(s => `<section class="the"><h2>${fmt(s.title)}</h2><ul>${s.points.map(x => `<li>${fmt(x)}</li>`).join('')}</ul></section>`).join('')}
     ${b.questions.map(q => `<section class="cau" data-q="${q.id}"><p class="dong">Câu ${q.id + 1} · ${DANG[q.type]}</p><p class="hoi">${fmt(q.q)}</p><div class="tl">${phuongAn(q, em.ans[q.id])}</div></section>`).join('')}
+    ${b.tl?.length ? `<h2 class="tltd">Bài tập tự luận</h2><p class="phu">Em làm vào vở rồi mở lời giải để so. Phần này không tính vào điểm trên web.</p>${b.tl.map(t => `<section class="the tl"><p class="dong">Bài tập ${t.no}</p><p class="hoi">${fmt(t.de)}</p>${t.y.map(x => `<p>${fmt(x)}</p>`).join('')}<details><summary>Xem lời giải</summary><div>${t.giai.map(x => `<p>${fmt(x)}</p>`).join('')}</div></details></section>`).join('')}` : ''}
     <div class="nuts">${cuoi ? '<button class="nut chinh" data-nop>Nộp bài</button>' : '<button class="nut chinh" data-sang="1">Sang bài tiếp theo</button>'}${p ? '<button class="nut" data-sang="-1">Về bài trước</button>' : ''}</div>`;
   tienDo(); scrollTo(0, 0); $('#bai [aria-current]').scrollIntoView({ inline: 'center', block: 'nearest' });
 }

@@ -99,6 +99,45 @@ Câu 13. Nhà bác Tư làm hầm biogas từ chất thải chăn nuôi để l�
 [S] Methane làm mất màu nước bromine
 => Methane chỉ có liên kết đơn nên không làm mất màu nước bromine.
 
+Bài tập 1. Đốt cháy hoàn toàn 2,479 L khí propane (C3H8) ở điều kiện chuẩn (25 °C, 1 bar).
+a) Viết phương trình hoá học của phản ứng cháy.
+b) Tính thể tích khí oxygen cần dùng (ở điều kiện chuẩn).
+c) Tính thể tích không khí cần dùng, biết oxygen chiếm 1/5 thể tích không khí.
+Lời giải:
+a) C3H8 + 5O2 → 3CO2 + 4H2O (điều kiện: t°)
+b) n_{C3H8} = 2,479 : 24,79 = 0,1 (mol); n_{O2} = 5 . 0,1 = 0,5 (mol)
+V_{O2} = 0,5 . 24,79 = 12,395 (L)
+c) V_{không khí} = 12,395 . 5 = 61,975 (L)
+
+Bài tập 2. Đốt cháy hoàn toàn 8 g khí methane (CH4). (Biết C = 12; H = 1; O = 16)
+a) Viết phương trình hoá học của phản ứng cháy.
+b) Tính thể tích khí oxygen cần dùng (ở 25 °C, 1 bar).
+c) Tính khối lượng khí carbon dioxide sinh ra.
+Lời giải:
+a) CH4 + 2O2 → CO2 + 2H2O (điều kiện: t°)
+b) n_{CH4} = 8 : 16 = 0,5 (mol); n_{O2} = 2 . 0,5 = 1 (mol)
+V_{O2} = 1 . 24,79 = 24,79 (L)
+c) n_{CO2} = n_{CH4} = 0,5 (mol); m_{CO2} = 0,5 . 44 = 22 (g)
+
+Bài tập 3. Bật lửa gas chứa butane (C4H10) hoá lỏng. Đốt cháy hoàn toàn 5,8 g butane. (Biết C = 12; H = 1; O = 16)
+a) Viết phương trình hoá học của phản ứng cháy.
+b) Tính thể tích khí oxygen cần dùng (ở 25 °C, 1 bar).
+c) Tính khối lượng khí carbon dioxide thải ra môi trường.
+Lời giải:
+a) 2C4H10 + 13O2 → 8CO2 + 10H2O (điều kiện: t°)
+b) n_{C4H10} = 5,8 : 58 = 0,1 (mol); n_{O2} = 0,1 . 13 : 2 = 0,65 (mol)
+V_{O2} = 0,65 . 24,79 = 16,1135 (L) ≈ 16,11 (L)
+c) n_{CO2} = 4 . 0,1 = 0,4 (mol); m_{CO2} = 0,4 . 44 = 17,6 (g)
+
+Bài tập 4. Đốt cháy hoàn toàn 1 mol methane (CH4) toả ra 890 kJ nhiệt. Một gia đình cần 1780 kJ nhiệt để nấu một bữa ăn bằng khí methane. (Coi toàn bộ nhiệt toả ra đều được dùng để nấu)
+a) Viết phương trình hoá học của phản ứng cháy.
+b) Tính thể tích khí methane cần dùng (ở 25 °C, 1 bar).
+c) Tính thể tích khí oxygen cần dùng (ở 25 °C, 1 bar).
+Lời giải:
+a) CH4 + 2O2 → CO2 + 2H2O (điều kiện: t°)
+b) n_{CH4} = 1780 : 890 = 2 (mol); V_{CH4} = 2 . 24,79 = 49,58 (L)
+c) n_{O2} = 2 . 2 = 4 (mol); V_{O2} = 4 . 24,79 = 99,16 (L)
+
 # Bài 24. Alkene
 
 == Alkene và ethylene
@@ -401,6 +440,45 @@ D. nước cất
 Câu 53. Khối lượng phân tử của glucose C6H12O6 là bao nhiêu amu? (Biết C = 12; H = 1; O = 16)
 Đáp án: 180 amu
 => 6 . 12 + 12 . 1 + 6 . 16 = 180 amu.
+
+Bài tập 5. Lên men 1,8 kg glucose (C6H12O6) để thu ethylic alcohol, hiệu suất quá trình lên men là 90%. (Biết C = 12; H = 1; O = 16)
+a) Viết phương trình hoá học của phản ứng lên men.
+b) Tính khối lượng ethylic alcohol thu được.
+c) Dùng toàn bộ lượng ethylic alcohol trên để pha xăng E5 (chứa 5% thể tích ethylic alcohol). Tính số lít xăng E5 pha được, biết khối lượng riêng của ethylic alcohol là 0,8 g/mL.
+Lời giải:
+a) C6H12O6 → 2C2H5OH + 2CO2 (điều kiện: men rượu, 30 – 35 °C)
+b) n_{C6H12O6} = 1800 : 180 = 10 (mol); theo phương trình: n_{C2H5OH} = 2 . 10 = 20 (mol)
+Hiệu suất 90% nên n_{C2H5OH} thực tế = 20 . 90% = 18 (mol); m_{C2H5OH} = 18 . 46 = 828 (g)
+c) V_{C2H5OH} = 828 : 0,8 = 1035 (mL) = 1,035 (L)
+V_{xăng E5} = 1,035 : 5% = 20,7 (L)
+
+Bài tập 6. Lên men hoàn toàn 90 g glucose (C6H12O6), coi hiệu suất là 100%. (Biết C = 12; H = 1; O = 16)
+a) Viết phương trình hoá học của phản ứng lên men.
+b) Tính khối lượng ethylic alcohol thu được.
+c) Tính thể tích khí carbon dioxide thoát ra (ở 25 °C, 1 bar).
+Lời giải:
+a) C6H12O6 → 2C2H5OH + 2CO2 (điều kiện: men rượu, 30 – 35 °C)
+b) n_{C6H12O6} = 90 : 180 = 0,5 (mol); n_{C2H5OH} = 2 . 0,5 = 1 (mol); m_{C2H5OH} = 1 . 46 = 46 (g)
+c) n_{CO2} = 2 . 0,5 = 1 (mol); V_{CO2} = 1 . 24,79 = 24,79 (L)
+
+Bài tập 7. Một cơ sở dùng 30 kg nho chín chứa 15% glucose về khối lượng để làm rượu vang, hiệu suất lên men là 80%. (Biết C = 12; H = 1; O = 16; khối lượng riêng của ethylic alcohol là 0,8 g/mL)
+a) Viết phương trình hoá học của phản ứng lên men glucose.
+b) Tính khối lượng ethylic alcohol thu được.
+c) Tính thể tích rượu vang 10° pha được từ lượng ethylic alcohol trên.
+Lời giải:
+a) C6H12O6 → 2C2H5OH + 2CO2 (điều kiện: men rượu, 30 – 35 °C)
+b) m_{glucose} = 30 . 15% = 4,5 (kg) = 4500 (g); n_{glucose} = 4500 : 180 = 25 (mol)
+n_{C2H5OH} thực tế = 2 . 25 . 80% = 40 (mol); m_{C2H5OH} = 40 . 46 = 1840 (g) = 1,84 (kg)
+c) V_{C2H5OH} = 1840 : 0,8 = 2300 (mL); V_{rượu 10°} = 2300 . 100 : 10 = 23000 (mL) = 23 (L)
+
+Bài tập 8. Một cơ sở cần sản xuất 9,2 kg ethylic alcohol để pha cồn sát khuẩn bằng cách lên men glucose, hiệu suất quá trình là 80%. (Biết C = 12; H = 1; O = 16)
+a) Viết phương trình hoá học của phản ứng lên men.
+b) Tính khối lượng glucose cần dùng theo lí thuyết.
+c) Tính khối lượng glucose cần dùng trong thực tế.
+Lời giải:
+a) C6H12O6 → 2C2H5OH + 2CO2 (điều kiện: men rượu, 30 – 35 °C)
+b) n_{C2H5OH} = 9200 : 46 = 200 (mol); n_{glucose} = 200 : 2 = 100 (mol); m_{glucose} = 100 . 180 = 18000 (g) = 18 (kg)
+c) Hiệu suất 80% nên m_{glucose} thực tế = 18 : 80% = 22,5 (kg)
 
 # Bài 30. Tinh bột và cellulose
 

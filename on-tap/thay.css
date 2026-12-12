@@ -74,3 +74,5 @@ dialog .qr{width:calc(var(--u)*42);border:0;margin:auto}dialog p{font-size:calc(
 .kq td.cho{color:var(--chu-nhat);font-weight:400;font-size:1em}
 .kq table button{border:0;background:none;color:var(--chu-nhat);padding:0 .3em}.kq table button:hover{color:var(--do)}
 .kq{grid-template-columns:1.75fr 1fr}
+.tl{display:grid;gap:calc(var(--u)*2.5);font-size:1.15em;line-height:1.45}.tl.mo{grid-template-columns:1fr 1.15fr;font-size:1em}.tl p+p{margin-top:.5em}.tl .hoi{font-size:1.2em;margin-bottom:.5em}
+.tl .loi{color:var(--chu);font-weight:400;background:var(--trang);border:3px solid var(--xanh);border-radius:.6em;padding:.8em 1em}.tl .loi>b{color:var(--do);display:block;margin-bottom:.4em}

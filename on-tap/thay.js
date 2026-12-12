@@ -51,7 +51,7 @@ async function chonKhoi(k) {
   khoi = k; kho.set('otKhoi', k);
   if (loc && !cacLop().includes(loc)) loc = '';
   bo = await taiBo(k); hien = new Set(); i = 0;
-  buoc = bo.bai.flatMap((b, n) => [...b.slides.map(s => ({ n, bai: b.ten, s })), ...b.questions.map(q => ({ n, bai: b.ten, q }))]);
+  buoc = bo.bai.flatMap((b, n) => [...b.slides.map(s => ({ n, bai: b.ten, s })), ...b.questions.map(q => ({ n, bai: b.ten, q })), ...(b.tl || []).map(t => ({ n, bai: b.ten, t }))]);
 }
 const nut = (a, t, on) => `<button data-a="${a}" ${on ? 'aria-current="page"' : ''}>${t}</button>`;
 const khung = (san, chan) => `<div class="tc"><div class="thanh"><span class="ten">${esc(bo.name)}</span><span id="si"></span>${nut('qr', 'Mã QR')}${nut('dau', 'Trang đầu', man === 'dau')}${nut('noi', 'Nội dung', man === 'noi')}${nut('bang', 'Bảng điểm', man === 'bang')}${nut('full', 'Toàn màn hình')}</div><div class="san nen">${san}</div><div class="chan">${chan}</div></div>`;
@@ -64,7 +64,7 @@ addEventListener('resize', vua);
 
 function ve() {
   if (man === 'dau') app.innerHTML = khung(`<div class="pc"><div class="qr">${qr(LINK)}</div><div><h1>Quét mã để vào ôn tập</h1><p class="b">Wi-Fi nào hoặc 4G đều vào được. Hoặc gõ địa chỉ:</p><p class="dc">${esc(gonLink)}</p><p class="b">Nhập họ tên và lớp, đọc kiến thức, làm bài rồi bấm Nộp bài.</p><p class="b"><b id="so"></b></p><div class="khoi" role="group" aria-label="Chọn khối lớp đang dạy">${[6, 7, 8, 9].map(k => `<button class="nut ${k === khoi ? 'chinh' : ''}" data-khoi="${k}" aria-pressed="${k === khoi}">Lớp ${k}</button>`).join('')}</div></div></div>`,
-    `<span class="nhat">${bo.bai.length} bài, ${bo.count} câu hỏi</span><span class="gian"></span><button class="nut chinh" data-a="noi">Chiếu nội dung</button>`);
+    `<span class="nhat">${bo.bai.length} bài, ${bo.count} câu hỏi${bo.countTl ? `, ${bo.countTl} bài tập tự luận` : ''}</span><span class="gian"></span><button class="nut chinh" data-a="noi">Chiếu nội dung</button>`);
   else if (man === 'noi') noiDung(); else bang();
   soLieu(); vua();
 }
@@ -72,6 +72,7 @@ function noiDung() {
   const b = buoc[i], x = hien.has(i), q = b.q;
   let san;
   if (b.s) san = `<div class="kt"><div class="dau"><b>${esc(b.bai)}</b></div><h1>${fmt(b.s.title)}</h1><ul>${b.s.points.map(p => `<li><span>${fmt(p)}</span></li>`).join('')}</ul></div>`;
+  else if (b.t) san = `<div class="ch"><div class="dau"><b>Bài tập ${b.t.no}/${bo.countTl} · Tự luận</b></div><div class="tl ${x ? 'mo' : ''}"><div><p class="hoi">${fmt(b.t.de)}</p>${b.t.y.map(y => `<p>${fmt(y)}</p>`).join('')}</div>${x ? `<div class="loi"><b>Lời giải</b>${b.t.giai.map(y => `<p>${fmt(y)}</p>`).join('')}</div>` : ''}</div></div>`;
   else {
     let than;
     if (q.type === 'tn') than = `<div class="luoi">${q.options.map((o, j) => `<div class="o ${x && j === q.answer ? 'dung' : ''}">${chuCai(j, x && j === q.answer)}<span class="nd">${fmt(o)}</span></div>`).join('')}</div>`;
@@ -79,8 +80,8 @@ function noiDung() {
     else than = x ? `<div class="da lo">Đáp án: <b>${fmt(q.accepts[0])}</b></div>` : '<div class="da">Câu trả lời ngắn: các em tự tính rồi ghi kết quả</div>';
     san = `<div class="ch"><div class="dau"><b>Câu ${q.id + 1}/${bo.count} · ${DANG[q.type]}</b><span class="nhat" id="tile"></span></div><p class="hoi">${fmt(q.q)}</p>${than}${x && q.explain ? `<p class="giai">${fmt(q.explain)}</p>` : ''}</div>`;
   }
-  const cuoi = i === buoc.length - 1 && (x || !q);
-  app.innerHTML = khung(san, `<button class="nut" data-a="lui" ${i ? '' : 'disabled'}>Quay lại</button><select id="muc" aria-label="Chuyển đến bài">${bo.bai.map((y, n) => `<option value="${n}" ${n === b.n ? 'selected' : ''}>${esc(y.ten)}</option>`).join('')}</select><span class="nhat nho">Trang ${i + 1}/${buoc.length}</span><span class="gian"></span><button class="nut chinh" data-a="tiep">${q && !x ? 'Hiện đáp án' : cuoi ? 'Xem bảng điểm' : 'Tiếp theo'}</button>`);
+  const cuoi = i === buoc.length - 1 && (x || b.s);
+  app.innerHTML = khung(san, `<button class="nut" data-a="lui" ${i ? '' : 'disabled'}>Quay lại</button><select id="muc" aria-label="Chuyển đến bài">${bo.bai.map((y, n) => `<option value="${n}" ${n === b.n ? 'selected' : ''}>${esc(y.ten)}</option>`).join('')}</select><span class="nhat nho">Trang ${i + 1}/${buoc.length}</span><span class="gian"></span><button class="nut chinh" data-a="tiep">${b.t && !x ? 'Hiện lời giải' : q && !x ? 'Hiện đáp án' : cuoi ? 'Xem bảng điểm' : 'Tiếp theo'}</button>`);
 }
 function bang() {
   app.innerHTML = khung(`<div class="kq"><section><div class="loc"><h2>Bảng điểm</h2><select id="locLop" aria-label="Chọn lớp"></select></div><div class="cuon"><table><thead><tr><th class="s">STT<th>Họ và tên<th>Lớp<th class="s">Điểm lần 1<th class="s">Cao nhất<th class="s">Số lần<th></tr></thead><tbody></tbody></table></div></section><section><h2>Câu cần ôn lại</h2><div class="cuon" id="kho"></div></section></div>`,
@@ -118,7 +119,7 @@ const viec = {
   qr: () => { $('#qrTo').innerHTML = `<p class="dai">${esc(gonLink)}</p><div class="qr">${qr(LINK)}</div><button class="nut" style="margin-top:12px" autofocus>Đóng</button>`; $('#qrTo').showModal(); },
   tiep: () => {
     if (man === 'dau') man = 'noi'; else if (man !== 'noi') return;
-    else if (buoc[i].q && !hien.has(i)) hien.add(i); else if (i === buoc.length - 1) man = 'bang'; else i++;
+    else if (!buoc[i].s && !hien.has(i)) hien.add(i); else if (i === buoc.length - 1) man = 'bang'; else i++;
     ve();
   },
   lui: () => { if (man === 'bang') man = 'noi'; else if (man === 'noi' && i) i--; else man = 'dau'; ve(); },
