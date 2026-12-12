@@ -45,6 +45,9 @@ function trangThai() {
 async function mo() {
   app.innerHTML = '<p class="cho">Đang mở nội dung ôn tập…</p>';
   try { bo = await taiBo(em.khoi); } catch { app.innerHTML = '<div class="cho"><p>Không tải được nội dung. Em kiểm tra mạng nhé.</p><button class="nut" style="margin-top:16px">Thử lại</button></div>'; $('button', app).onclick = mo; return; }
+  // Thầy đổi bộ câu hỏi thì bài làm dở bị lệch câu, nên làm lại từ đầu
+  if ((em.n ?? { 6: 16, 7: 15, 8: 25, 9: 27 }[em.khoi]) !== bo.count) { em.ans = {}; em.kq = null; em.p = 0; }
+  em.n = bo.count; luu();
   xaHang(); em.kq ? ketQua() : trang();
 }
 
