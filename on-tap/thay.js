@@ -1,5 +1,5 @@
 'use strict';
-const app = $('#app'), LINK = new URL('./', location.href).href;
+const app = $('#app'), link = () => new URL('./?lop=' + khoi, location.href).href;
 let khoi = kho.get('otKhoi') || 8, bo = null, buoc = [], i = 0, hien = new Set(), man = 'dau', loc = '';
 // Bảng điểm lưu trên máy này: {cuoi: id tin đã đọc, hs: {khoá: {name, lop, khoi, dau, cao, lan}}}
 let D = kho.get('otDiem') || { cuoi: 0, hs: {} }, mangLoi = false;
@@ -8,9 +8,9 @@ function qr(text) {
   const q = qrcode(0, 'M'); q.addData(text); q.make();
   const n = q.getModuleCount(); let d = '';
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x + 2} ${y + 2}h1v1h-1z`;
-  return `<svg viewBox="0 0 ${n + 4} ${n + 4}" shape-rendering="crispEdges" role="img" aria-label="Mã QR vào trang ôn tập"><path fill="#fff" d="M0 0h${n + 4}v${n + 4}H0z"/><path d="${d}"/></svg>`;
+  return `<svg viewBox="0 0 ${n + 4} ${n + 4}" shape-rendering="crispEdges" role="img" aria-label="Mã QR vào trang ôn tập lớp ${khoi}"><path fill="#fff" d="M0 0h${n + 4}v${n + 4}H0z"/><path d="${d}"/></svg>`;
 }
-const gonLink = LINK.replace(/^https?:\/\//, '').replace(/\/$/, '');
+const gonLink = () => link().replace(/^https?:\/\//, '');
 const diem = (a) => Math.round(a.got / a.total * 100) / 10;
 
 // ---------- Nhận bài ----------
@@ -63,7 +63,7 @@ function vua() {
 addEventListener('resize', vua);
 
 function ve() {
-  if (man === 'dau') app.innerHTML = khung(`<div class="pc"><div class="qr">${qr(LINK)}</div><div><h1>Quét mã để vào ôn tập</h1><p class="b">Wi-Fi nào hoặc 4G đều vào được. Hoặc gõ địa chỉ:</p><p class="dc">${esc(gonLink)}</p><p class="b">Nhập họ tên và lớp, đọc kiến thức, làm bài rồi bấm Nộp bài.</p><p class="b"><b id="so"></b></p><div class="khoi" role="group" aria-label="Chọn khối lớp đang dạy">${[6, 7, 8, 9].map(k => `<button class="nut ${k === khoi ? 'chinh' : ''}" data-khoi="${k}" aria-pressed="${k === khoi}">Lớp ${k}</button>`).join('')}</div></div></div>`,
+  if (man === 'dau') app.innerHTML = khung(`<div class="pc"><div class="qr">${qr(link())}</div><div><h1>Lớp ${khoi} quét mã này</h1><p class="b">Wi-Fi nào hoặc 4G đều vào được. Hoặc gõ địa chỉ:</p><p class="dc">${esc(gonLink())}</p><p class="b">Nhập họ tên và lớp, đọc kiến thức, làm bài rồi bấm Nộp bài.</p><p class="b"><b id="so"></b></p><div class="khoi" role="group" aria-label="Chọn khối lớp đang dạy">${[6, 7, 8, 9].map(k => `<button class="nut ${k === khoi ? 'chinh' : ''}" data-khoi="${k}" aria-pressed="${k === khoi}">Lớp ${k}</button>`).join('')}</div></div></div>`,
     `<span class="nhat">${bo.bai.length} bài, ${bo.count} câu hỏi${bo.countTl ? `, ${bo.countTl} bài tập tự luận` : ''}</span><span class="gian"></span><button class="nut chinh" data-a="noi">Chiếu nội dung</button>`);
   else if (man === 'noi') noiDung(); else bang();
   soLieu(); vua();
@@ -116,7 +116,7 @@ function excel() {
 const viec = {
   dau: () => { man = 'dau'; ve(); }, noi: () => { man = 'noi'; ve(); }, bang: () => { man = 'bang'; ve(); }, excel,
   full: () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(),
-  qr: () => { $('#qrTo').innerHTML = `<p class="dai">${esc(gonLink)}</p><div class="qr">${qr(LINK)}</div><button class="nut" style="margin-top:12px" autofocus>Đóng</button>`; $('#qrTo').showModal(); },
+  qr: () => { $('#qrTo').innerHTML = `<p class="dai"><b>Mã của lớp ${khoi}</b><br>${esc(gonLink())}</p><div class="qr">${qr(link())}</div><button class="nut" style="margin-top:12px" autofocus>Đóng</button>`; $('#qrTo').showModal(); },
   tiep: () => {
     if (man === 'dau') man = 'noi'; else if (man !== 'noi') return;
     else if (!buoc[i].s && !hien.has(i)) hien.add(i); else if (i === buoc.length - 1) man = 'bang'; else i++;

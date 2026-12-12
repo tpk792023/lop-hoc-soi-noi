@@ -1,22 +1,29 @@
 'use strict';
-const app = $('#app'), KEY = 'otHk1';
-let em = kho.get(KEY), bo = null, dangGui = false;
-const luu = () => kho.set(KEY, em);
+const app = $('#app'), khoa = k => 'otHk1-' + k;
+// Mỗi khối một link riêng (?lop=8). Bài làm lưu riêng từng khối trên máy
+const MA = (new URLSearchParams(location.search).get('lop') || '').match(/^[6-9]$/)?.[0] || '';
+const cu = kho.get('otHk1'); // bài làm lưu theo kiểu cũ, chuyển sang chỗ của khối đó
+if (cu?.id) { if (!kho.get(khoa(cu.khoi))) kho.set(khoa(cu.khoi), cu); kho.set('otLop', cu.khoi); kho.set('otHk1', null); }
+let em = kho.get(khoa(MA || kho.get('otLop'))), bo = null, dangGui = false;
+const luu = () => { kho.set(khoa(em.khoi), em); kho.set('otLop', em.khoi); };
 const khoiCua = lop => (String(lop).match(/^\s*(?:lớp\s*)?([6-9])/i) || [])[1];
 const gon = s => s.normalize('NFC').replace(/\s+/g, ' ').trim();
 
 function vao(loi = '') {
   $('#dau').hidden = $('#bai').hidden = true;
-  app.innerHTML = `<form class="vao" novalidate><div><h1>Ôn tập cuối học kì I</h1><p class="phu">Khoa học tự nhiên, phân môn Hoá</p></div>
+  app.innerHTML = `<form class="vao" novalidate><div><h1>Ôn tập cuối học kì I${MA ? ` – Lớp ${MA}` : ''}</h1><p class="phu">Khoa học tự nhiên, phân môn Hoá</p></div>
     <label>Họ và tên<input name="name" maxlength="40" autocomplete="name" value="${esc(em?.name || '')}"></label>
-    <label>Lớp<input name="lop" maxlength="10" autocapitalize="characters" autocomplete="off" placeholder="Ví dụ: 8A1" value="${esc(em?.lop || '')}"></label>
+    <label>Lớp<input name="lop" maxlength="10" autocapitalize="characters" autocomplete="off" placeholder="Ví dụ: ${MA || 8}A1" value="${esc(em?.lop || '')}"></label>
     <p class="loi" role="alert">${esc(loi)}</p><button class="nut chinh">Vào ôn tập</button></form>`;
   $('form').onsubmit = e => {
     e.preventDefault();
-    const f = e.target, name = gon(f.name.value), lop = gon(f.lop.value).toUpperCase().replace(/^LỚP\s*/, '').replace(/\s/g, ''), khoi = khoiCua(lop);
+    const f = e.target, name = gon(f.name.value); let lop = gon(f.lop.value).toUpperCase().replace(/^LỚP\s*/, '').replace(/\s/g, '');
+    if (MA && /^[A-Z]\d{0,2}$/.test(lop)) lop = MA + lop; // em chỉ gõ A1
+    const khoi = khoiCua(lop);
     if (name.length < 2) return void ($('.loi').textContent = 'Em nhập họ và tên nhé.');
-    if (!khoi) return void ($('.loi').textContent = 'Em nhập lớp từ 6 đến 9, ví dụ 8A1.');
-    em = { id: maMoi(), name, lop, khoi, p: 0, ans: {}, lan: 0, kq: null, cho: [] };
+    if (!khoi) return void ($('.loi').textContent = MA ? `Em nhập lớp của mình, ví dụ ${MA}A1.` : 'Em nhập lớp từ 6 đến 9, ví dụ 8A1.');
+    if (MA && khoi !== MA) return void ($('.loi').textContent = `Mã này dành cho lớp ${MA}. Em học lớp ${khoi} thì quét mã của lớp ${khoi} nhé.`);
+    em = { id: maMoi(), name, lop, khoi, p: 0, ans: {}, lan: 0, kq: null, cho: kho.get(khoa(khoi))?.cho || [] };
     guiTin({ k: 'vao' }); mo();
   };
 }
@@ -85,7 +92,7 @@ app.addEventListener('click', e => {
   if (n.dataset.sang) return sang(em.p + +n.dataset.sang);
   if (n.hasAttribute('data-nop')) return nop();
   if (n.hasAttribute('data-lai')) { em.ans = {}; em.p = 0; em.kq = null; luu(); return trang(); }
-  if (n.hasAttribute('data-doi')) { if (confirm('Thoát để bạn khác dùng máy này?')) { em = null; kho.set(KEY, null); vao(); } return; }
+  if (n.hasAttribute('data-doi')) { if (confirm('Thoát để bạn khác dùng máy này?')) { kho.set(khoa(em.khoi), null); em = null; vao(); } return; }
   const c = n.closest('.cau'); if (!c) return;
   const q = tatCa(bo)[+c.dataset.q];
   if (n.dataset.i) { em.ans[q.id] = +n.dataset.i; $('.tl', c).innerHTML = phuongAn(q, em.ans[q.id]); $(`[data-i="${n.dataset.i}"]`, c).focus(); }
