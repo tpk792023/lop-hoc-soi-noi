@@ -21,3 +21,6 @@ sub,sup{font-size:.68em;line-height:0}
 .chu-cai path{stroke-dasharray:300;animation:khoanh .45s ease-out both}
 @keyframes khoanh{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.chay{overflow:hidden;white-space:nowrap;min-width:0}.chay>div{display:inline-flex;animation:chay 40s linear infinite}.chay b{padding-right:3em}.chay:hover>div{animation-play-state:paused}
+@keyframes chay{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.chay>div{animation:none!important}.tc .chay>div{animation:chay 40s linear infinite!important}}

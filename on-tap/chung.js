@@ -28,3 +28,6 @@ const kho = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } ca
 const maMoi = () => Array.from(crypto.getRandomValues(new Uint8Array(9)), b => b.toString(36).padStart(2, '0')).join('');
 const DANG = { tn: 'Nhiều lựa chọn', ds: 'Đúng/Sai', tln: 'Trả lời ngắn' };
 const tatCa = set => set.bai.flatMap(b => b.questions);
+// Dòng tên tác giả chạy liên tục: lặp 6 lần, trượt đúng nửa dải nên nối liền nhau
+const TG = 'Tống Phước Khải - GV Trường TH&amp;THCS Đa Phước - Vĩnh Hậu - An Giang';
+const chuChay = () => `<div class="chay" role="img" aria-label="${TG}"><div>${`<b>${TG}</b>`.repeat(6)}</div></div>`;

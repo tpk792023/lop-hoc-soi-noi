@@ -43,4 +43,4 @@ h2{font-size:1.2rem;margin-bottom:12px}
 .nuts{display:grid;gap:12px;margin-top:30px}
 .phu{color:var(--chu-nhat)}
 .tltd{margin:34px 0 4px;color:var(--muc);font-size:1.35rem}.tl p+p{margin-top:8px}.tl .hoi{margin-bottom:10px}.tl details{margin:14px 0 2px}.tl summary{color:var(--muc)}
-footer{padding:0 16px 28px;text-align:center;color:var(--chu-nhat);font-weight:600}
+footer{max-width:560px;margin:0 auto;padding:0 16px 28px;color:var(--chu-nhat);font-weight:600}

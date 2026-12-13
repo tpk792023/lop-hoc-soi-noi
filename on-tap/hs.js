@@ -117,3 +117,4 @@ function ketQua() {
   trangThai(); scrollTo(0, 0);
 }
 em?.id ? mo() : vao();
+$('footer').innerHTML = chuChay();

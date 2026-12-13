@@ -77,3 +77,5 @@ dialog .qr{width:calc(var(--u)*42);border:0;margin:auto}dialog p{font-size:calc(
 .tl{display:grid;gap:calc(var(--u)*2.5);font-size:1.15em;line-height:1.45}.tl.mo{grid-template-columns:1fr 1.15fr;font-size:1em}.tl p+p{margin-top:.5em}.tl .hoi{font-size:1.2em;margin-bottom:.5em}
 .tl .loi{color:var(--chu);font-weight:400;background:var(--trang);border:3px solid var(--xanh);border-radius:.6em;padding:.8em 1em}.tl .loi>b{color:var(--do);display:block;margin-bottom:.4em}
 #qrTo{overflow:hidden}#qrTo .qr{width:min(76vw,62vh);margin:auto}#qrTo .qr svg{display:block;width:100%;height:auto}
+.chan div.gian{min-width:0}.chan .nhat,.chan .nut{flex-shrink:0}
+.tc{grid-template-columns:minmax(0,1fr)}

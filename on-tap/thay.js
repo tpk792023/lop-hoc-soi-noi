@@ -64,7 +64,7 @@ addEventListener('resize', vua);
 
 function ve() {
   if (man === 'dau') app.innerHTML = khung(`<div class="pc"><div class="qr">${qr(link())}</div><div><h1>Lớp ${khoi} quét mã này</h1><p class="b">Wi-Fi nào hoặc 4G đều vào được. Hoặc gõ địa chỉ:</p><p class="dc">${esc(gonLink())}</p><p class="b">Nhập họ tên và lớp, đọc kiến thức, làm bài rồi bấm Nộp bài.</p><p class="b"><b id="so"></b></p><div class="khoi" role="group" aria-label="Chọn khối lớp đang dạy">${[6, 7, 8, 9].map(k => `<button class="nut ${k === khoi ? 'chinh' : ''}" data-khoi="${k}" aria-pressed="${k === khoi}">Lớp ${k}</button>`).join('')}</div></div></div>`,
-    `<span class="nhat">${bo.bai.length} bài, ${bo.count} câu hỏi${bo.countTl ? `, ${bo.countTl} bài tập tự luận` : ''}</span><span class="gian"></span><b>Tác giả: Tống Phước Khải</b><span class="gian"></span><button class="nut chinh" data-a="noi">Chiếu nội dung</button>`);
+    `<span class="nhat">${bo.bai.length} bài, ${bo.count} câu hỏi${bo.countTl ? `, ${bo.countTl} bài tập tự luận` : ''}</span><div class="gian">${chuChay()}</div><button class="nut chinh" data-a="noi">Chiếu nội dung</button>`);
   else if (man === 'noi') noiDung(); else bang();
   soLieu(); vua();
 }
