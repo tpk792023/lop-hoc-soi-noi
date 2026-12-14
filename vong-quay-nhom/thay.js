@@ -150,7 +150,9 @@ function tieng(f, t, luc = 0) {
 // Nhạc lúc quay, tự soạn và tự phát bằng máy: kèn và bass rộn ràng, 1,4 giây cuối trống dồn. Trả về hàm tắt nhạc.
 function nhac(x, ra, t0, lau) {
   const tong = x.createGain(), nc = .2, n = Math.floor(lau / nc), don = Math.max(0, lau - 1.4);
-  tong.gain.value = .5; tong.connect(ra);
+  const ep = x.createDynamicsCompressor(), cuoi = x.createGain(); // ép cho nhạc to đều mà không rè loa tivi
+  ep.threshold.value = -20; ep.ratio.value = 6; ep.attack.value = .002; ep.release.value = .12; cuoi.gain.value = .8;
+  tong.gain.value = 1.2; tong.connect(ep).connect(cuoi).connect(ra);
   const on = x.createBuffer(1, x.sampleRate * .2, x.sampleRate), o = on.getChannelData(0); for (let i = 0; i < o.length; i++) o[i] = Math.random() * 2 - 1;
   const bao = (t, to, dai) => { const v = x.createGain(); v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(to, t + .01); v.gain.exponentialRampToValueAtTime(.0001, t + dai); v.connect(tong); return v; };
   const not = (m, t, dai, to, kieu, loc) => {
@@ -168,8 +170,8 @@ function nhac(x, ra, t0, lau) {
     if (k % 2) { not(h1, t, .1, .14, 'square', 1800); not(h2, t, .1, .14, 'square', 1800); go(t, .16, .05, 8000); } else trong(t);
     if (k % 4 === 2) go(t, .45, .13, 1800);
   }
-  for (let t = don; t < lau; t += .05) go(t0 + t, .1 + .6 * (t - don) / 1.4, .06, 1500);
-  return () => { const t = x.currentTime; tong.gain.cancelScheduledValues(t); tong.gain.setValueAtTime(.5, t); tong.gain.linearRampToValueAtTime(0, t + .08); setTimeout(() => tong.disconnect(), 300); };
+  for (let t = don; t < lau; t += .05) go(t0 + t, .15 + 1.2 * (t - don) / 1.4, .07, 1500);
+  return () => { const t = x.currentTime; tong.gain.cancelScheduledValues(t); tong.gain.setValueAtTime(1.2, t); tong.gain.linearRampToValueAtTime(0, t + .08); setTimeout(() => cuoi.disconnect(), 300); };
 }
 function phat(g) {
   if (S.k) { S.d[g] = S.d.filter(x => x != null).length + 1; S.c[g] = bocDe(S.chon, S.dung, ngau); }
