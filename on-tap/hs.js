@@ -68,7 +68,9 @@ function tienDo() {
 const giai = s => s.explain ? `<p class="giai">${fmt(s.explain)}</p>` : '';
 // Em gõ Na2CO3 thì hiện đúng công thức ngay bên dưới; gõ -> thành mũi tên; nCO2, mNaCl thì hạ công thức xuống làm chỉ số
 const CSO = new RegExp(`(^|[^\\p{L}])([nmMV])(${CT.source})(?!\\p{L})`, 'gu');
-const hienCT = s => fmt(s.replace(/-+>/g, '→').replace(CSO, '$1$2_{$3}')).replace(/\n/g, '<br>');
+const hienCT = s => fmt(s.replace(/-+>/g, '→').replace(CSO, '$1$2_{$3}').replace(/(^|[^\p{L}\d])(?:C(M)|m(dd|ct|dm))(?![\p{L}\d])/gu, (_, t, M, x) => t + (M ? 'C_{M}' : `m_{${x}}`)))
+  .replace(/([nmMV])<sub>([A-Za-z(][^<]*)<\/sub>/g, (_, d, c) => `<i>${d}</i><sub>${c.replace(/([A-Za-z)])(\d+)/g, '$1<sub>$2</sub>')}</sub>`)
+  .replace(/\n/g, '<br>');
 const coCT = s => /<su[bp]>|→/.test(hienCT(s));
 const maTL = t => t.de.slice(0, 60);
 const oViet = t => { const v = em.viet?.[maTL(t)] || ''; return `<div class="viet" data-tl="${t.no}"><label>Bài làm của em<textarea rows="4" maxlength="3000" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Ví dụ gõ: Na2CO3 + 2HCl -> 2NaCl + CO2 + H2O">${esc(v)}</textarea></label><button type="button" class="nut mt" data-mt>Thêm mũi tên →</button><div class="ct" ${v.trim() ? '' : 'hidden'}>${hienCT(v)}</div></div>`; };
