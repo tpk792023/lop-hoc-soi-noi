@@ -3,7 +3,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // Tự hạ chỉ số công thức hoá học: H2SO4, Ca(OH)2, (CH3COO)2Ca; số mũ: 10^23, Na^{+}; chỉ số: C_{M}
-const NT = '(?:He|Li|Be|Ne|Na|Mg|Al|Si|Cl|Ar|Ca|Cr|Mn|Fe|Ni|Cu|Zn|Br|Ag|Ba|Hg|Pb|Sn|Au|H|B|C|N|O|F|P|S|K|I|R)';
+const NT = '(?:He|Li|Be|Ne|Na|Mg|Al|Si|Cl|Ar|Ca|Cr|Mn|Fe|Ni|Cu|Co|Ti|Sr|Pt|Zn|Br|Ag|Ba|Hg|Pb|Sn|Au|H|B|C|N|O|F|P|S|K|I|R)';
 const CT = new RegExp(`(?:${NT}\\d*|\\((?:${NT}\\d*|[–=-])+\\)\\d*)+(?![\\p{Ll}])`, 'gu');
 function fmt(s) {
   return esc(s)

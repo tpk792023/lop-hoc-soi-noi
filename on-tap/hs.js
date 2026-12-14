@@ -66,13 +66,19 @@ function tienDo() {
   bo.bai.forEach((b, i) => { const n = $(`#bai [data-p="${i}"]`); n?.classList.toggle('du', b.questions.every(daLam)); });
 }
 const giai = s => s.explain ? `<p class="giai">${fmt(s.explain)}</p>` : '';
+// Em gõ Na2CO3 thì hiện đúng công thức ngay bên dưới; gõ -> thành mũi tên; nCO2, mNaCl thì hạ công thức xuống làm chỉ số
+const CSO = new RegExp(`(^|[^\\p{L}])([nmMV])(${CT.source})(?!\\p{L})`, 'gu');
+const hienCT = s => fmt(s.replace(/-+>/g, '→').replace(CSO, '$1$2_{$3}')).replace(/\n/g, '<br>');
+const coCT = s => /<su[bp]>|→/.test(hienCT(s));
+const maTL = t => t.de.slice(0, 60);
+const oViet = t => { const v = em.viet?.[maTL(t)] || ''; return `<div class="viet" data-tl="${t.no}"><label>Bài làm của em<textarea rows="4" maxlength="3000" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Ví dụ gõ: Na2CO3 + 2HCl -> 2NaCl + CO2 + H2O">${esc(v)}</textarea></label><button type="button" class="nut mt" data-mt>Thêm mũi tên →</button><div class="ct" ${v.trim() ? '' : 'hidden'}>${hienCT(v)}</div></div>`; };
 function phuongAn(q, m, xong) {
   if (q.type === 'tn') return q.options.map((o, i) => { const c = xong ? (i === q.answer ? 'dung' : i === m ? 'sai' : '') : i === m ? 'chon' : ''; return `<button type="button" class="pa ${c}" data-i="${i}" ${xong ? 'disabled' : `aria-pressed="${i === m}"`}>${chuCai(i, i === m || (xong && i === q.answer))}<span>${fmt(o)}</span></button>`; }).join('');
   if (q.type === 'ds') return q.items.map((o, i) => xong
     ? `<div class="y ${m && m[i] === o.v ? 'dung' : 'sai'}">${fmt(o.t)}<br>Đáp án: <b>${o.v ? 'Đúng' : 'Sai'}</b> · em chọn: ${!m || m[i] == null ? 'chưa chọn' : m[i] ? 'Đúng' : 'Sai'}</div>`
     : `<div class="y" role="group">${fmt(o.t)}<div class="hai"><button type="button" data-y="${i}" data-v="1" aria-pressed="${!!m && m[i] === true}">Đúng</button><button type="button" data-y="${i}" data-v="0" aria-pressed="${!!m && m[i] === false}">Sai</button></div></div>`).join('');
-  return xong ? `<div class="y">Đáp án: <b>${fmt(q.accepts[0])}</b><br>Em trả lời: ${m ? esc(m) : 'chưa trả lời'}</div>`
-    : `<input maxlength="80" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Câu trả lời" placeholder="Nhập câu trả lời" value="${esc(m || '')}">`;
+  return xong ? `<div class="y">Đáp án: <b>${fmt(q.accepts[0])}</b><br>Em trả lời: ${m ? hienCT(m) : 'chưa trả lời'}</div>`
+    : `<input maxlength="80" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Câu trả lời" placeholder="Nhập câu trả lời" value="${esc(m || '')}"><div class="ct" ${coCT(m || '') ? '' : 'hidden'}>${hienCT(m || '')}</div>`;
 }
 
 function trang() {
@@ -82,13 +88,14 @@ function trang() {
   $('#bai').onclick = e => { const n = e.target.closest('button'); if (n) sang(+n.dataset.p); };
   app.innerHTML = `<h1>${esc(b.ten)}</h1>${b.slides.map(s => `<section class="the"><h2>${fmt(s.title)}</h2><ul>${s.points.map(x => `<li>${fmt(x)}</li>`).join('')}</ul></section>`).join('')}
     ${b.questions.map(q => `<section class="cau" data-q="${q.id}"><p class="dong">Câu ${q.id + 1} · ${DANG[q.type]}</p><p class="hoi">${fmt(q.q)}</p><div class="tl">${phuongAn(q, em.ans[q.id])}</div></section>`).join('')}
-    ${b.tl?.length ? `<h2 class="tltd">Bài tập tự luận</h2><p class="phu">Em làm vào vở rồi mở lời giải để so. Phần này không tính vào điểm trên web.</p>${b.tl.map(t => `<section class="the tl"><p class="dong">Bài tập ${t.no}</p><p class="hoi">${fmt(t.de)}</p>${t.y.map(x => `<p>${fmt(x)}</p>`).join('')}<details><summary>Xem lời giải</summary><div>${t.giai.map(x => `<p>${fmt(x)}</p>`).join('')}</div></details></section>`).join('')}` : ''}
+    ${b.tl?.length ? `<h2 class="tltd">Bài tập tự luận</h2><p class="phu">Em làm vào vở hoặc gõ vào ô bên dưới, rồi mở lời giải để so. Phần này không tính vào điểm trên web và chỉ lưu trên máy của em.</p>${b.tl.map(t => `<section class="the tl"><p class="dong">Bài tập ${t.no}</p><p class="hoi">${fmt(t.de)}</p>${t.y.map(x => `<p>${fmt(x)}</p>`).join('')}${oViet(t)}<details><summary>Xem lời giải</summary><div>${t.giai.map(x => `<p>${fmt(x)}</p>`).join('')}</div></details></section>`).join('')}` : ''}
     <div class="nuts">${cuoi ? '<button class="nut chinh" data-nop>Nộp bài</button>' : '<button class="nut chinh" data-sang="1">Sang bài tiếp theo</button>'}${p ? '<button class="nut" data-sang="-1">Về bài trước</button>' : ''}</div>`;
   tienDo(); scrollTo(0, 0); $('#bai [aria-current]').scrollIntoView({ inline: 'center', block: 'nearest' });
 }
 const sang = p => { em.p = p; em.kq = null; luu(); trang(); };
 app.addEventListener('click', e => {
   const n = e.target.closest('button'); if (!n || !bo) return;
+  if (n.hasAttribute('data-mt')) { const o = $('textarea', n.closest('.viet')); o.focus(); o.setRangeText(' → ', o.selectionStart, o.selectionEnd, 'end'); return void o.dispatchEvent(new Event('input', { bubbles: true })); }
   if (n.dataset.sang) return sang(em.p + +n.dataset.sang);
   if (n.hasAttribute('data-nop')) return nop();
   if (n.hasAttribute('data-lai')) { em.ans = {}; em.p = 0; em.kq = null; luu(); return trang(); }
@@ -99,7 +106,17 @@ app.addEventListener('click', e => {
   else if (n.dataset.y) { const m = em.ans[q.id] || q.items.map(() => null); m[+n.dataset.y] = n.dataset.v === '1'; em.ans[q.id] = m; $$('button', n.parentNode).forEach(x => x.setAttribute('aria-pressed', x === n)); }
   luu(); tienDo();
 });
-app.addEventListener('input', e => { const c = e.target.closest('.cau'); if (c) { em.ans[+c.dataset.q] = e.target.value.trim(); luu(); tienDo(); } });
+app.addEventListener('input', e => {
+  const v = e.target.value, c = e.target.closest('.cau'), b = e.target.closest('.viet');
+  if (c) { em.ans[+c.dataset.q] = v.trim(); luu(); tienDo(); const x = $('.ct', c); x.innerHTML = hienCT(v); x.hidden = !coCT(v); }
+  else if (b) {
+    const t = bo.bai[em.p].tl.find(t => t.no === +b.dataset.tl), x = $('.ct', b);
+    (em.viet ||= {})[maTL(t)] = v; luu(); x.innerHTML = hienCT(v); x.hidden = !v.trim();
+    e.target.style.height = 'auto'; e.target.style.height = e.target.scrollHeight + 4 + 'px';
+  }
+});
+// Bấm nút mũi tên mà không làm ẩn bàn phím
+app.addEventListener('pointerdown', e => { if (e.target.closest('[data-mt]')) e.preventDefault(); });
 
 function nop() {
   const qs = tatCa(bo), con = qs.filter(q => !daLam(q));

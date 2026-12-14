@@ -44,3 +44,6 @@ h2{font-size:1.2rem;margin-bottom:12px}
 .phu{color:var(--chu-nhat)}
 .tltd{margin:34px 0 4px;color:var(--muc);font-size:1.35rem}.tl p+p{margin-top:8px}.tl .hoi{margin-bottom:10px}.tl details{margin:14px 0 2px}.tl summary{color:var(--muc)}
 footer{max-width:560px;margin:0 auto;padding:0 16px 28px;color:var(--chu-nhat);font-weight:600}
+.ct{margin-top:8px;padding:10px 14px;background:var(--muc-nhat);border-radius:10px;font:1.3rem/1.6 "Times New Roman",Times,serif;overflow-wrap:anywhere}
+.viet{margin-top:14px}.viet label{display:grid;gap:6px;font-weight:600}.viet textarea{width:100%;min-height:120px;padding:10px 14px;font-weight:400;font-size:1.05rem;line-height:1.5;border:2px solid var(--ke);border-radius:10px;background:var(--trang);resize:vertical}.viet textarea:focus{border-color:var(--muc);outline:none}
+.mt{min-height:44px;width:auto;margin-top:8px;font-size:1rem}
