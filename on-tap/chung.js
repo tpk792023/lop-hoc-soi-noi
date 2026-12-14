@@ -31,3 +31,17 @@ const tatCa = set => set.bai.flatMap(b => b.questions);
 // Dòng tên tác giả chạy liên tục: lặp 6 lần, trượt đúng nửa dải nên nối liền nhau
 const TG = 'Tống Phước Khải - GV Trường TH&amp;THCS Đa Phước - Vĩnh Hậu - An Giang';
 const chuChay = () => `<div class="chay" role="img" aria-label="${TG}"><div>${`<b>${TG}</b>`.repeat(6)}</div></div>`;
+// Em gõ Na2CO3 thì hiện đúng công thức ngay bên dưới; gõ -> thành mũi tên; nCO2, mNaCl thì hạ công thức xuống làm chỉ số
+const CSO = new RegExp(`(^|[^\\p{L}])([nmMV])(${CT.source})(?!\\p{L})`, 'gu');
+const hienCT = s => fmt(s.replace(/-+>/g, '→').replace(CSO, '$1$2_{$3}').replace(/(^|[^\p{L}\d])(?:C(M)|m(dd|ct|dm))(?![\p{L}\d])/gu, (_, t, M, x) => t + (M ? 'C_{M}' : `m_{${x}}`)))
+  .replace(/([nmMV])<sub>([A-Za-z(][^<]*)<\/sub>/g, (_, d, c) => `<i>${d}</i><sub>${c.replace(/([A-Za-z)])(\d+)/g, '$1<sub>$2</sub>')}</sub>`)
+  .replace(/\n/g, '<br>');
+// Cài đặt của thầy (số lượt mỗi khối được làm) nằm ở kênh riêng, tin mới nhất là tin có hiệu lực
+const KENH_CD = KENH + '-cd';
+async function docCD() {
+  const lay = async s => { const r = await Promise.race([fetch(`${MAY}${KENH_CD}?since=${s}`, { cache: 'no-store' }), new Promise((_, h) => setTimeout(h, 4000))]), j = await r.json(); if (!r.ok || !j.ok) throw new Error('Không đọc được cài đặt'); return j; };
+  const { last } = await lay(-1); if (!last) return null;
+  const x = (await lay(last - 1)).items.pop(); let o = null; try { o = JSON.parse(x.m).gh; } catch {}
+  if (!o || typeof o !== 'object') return null;
+  return { ts: x.ts, gh: Object.fromEntries(Object.keys(BO).map(k => [k, Number.isInteger(o[k]) && o[k] > 0 && o[k] < 100 ? o[k] : 0])) };
+}
