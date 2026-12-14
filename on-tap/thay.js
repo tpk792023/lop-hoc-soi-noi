@@ -38,12 +38,16 @@ const diem = (a) => Math.round(a.got / a.total * 100) / 10;
 
 // ---------- Nhận bài ----------
 function nhan(m) {
-  if (!m || typeof m !== 'object' || !['vao', 'nop', 'tl'].includes(m.k)) return;
+  if (!m || typeof m !== 'object' || !['vao', 'nop', 'tl', 'bai'].includes(m.k)) return;
   const chu = (s, n) => typeof s === 'string' ? s.normalize('NFC').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n) : '';
   const name = chu(m.name, 40), lop = chu(m.lop, 10).toUpperCase(), k = +m.khoi;
   if (name.length < 2 || !lop || !BO[k]) return;
   const key = lop + '|' + name.toLocaleLowerCase('vi'), h = D.hs[key] ||= { name, lop, khoi: k, dau: null, cao: null, lan: 0, mid: [] };
   if (m.k === 'vao' || h.mid.includes(m.mid)) return;
+  if (m.k === 'bai') { // đang làm tới đâu: [[đúng, tổng] | null] theo từng bài
+    if (Array.isArray(m.ds) && m.ds.length <= 40 && m.ds.every(x => x === null || Array.isArray(x) && x.length === 2 && x.every(v => Number.isInteger(v) && v >= 0 && v < 1000))) h.dang = m.ds;
+    return;
+  }
   if (m.k === 'tl') {
     const { no, d } = m;
     if (!Number.isInteger(no) || no < 1 || no > 50 || typeof m.bai !== 'string' || !Array.isArray(d) || !d.length || d.length > 8 || !d.every(x => [0, .5, 1].includes(x))) return;
@@ -132,9 +136,11 @@ function soLieu() {
   if (man !== 'bang') return;
   const ds = cacLop(); $('#locLop').innerHTML = `<option value="">Tất cả lớp ${khoi}</option>` + ds.map(l => `<option ${l === loc ? 'selected' : ''}>${esc(l)}</option>`).join('');
   hs.sort(tenSau);
-  $('tbody').innerHTML = hs.map((h, n) => `<tr><td class="s">${n + 1}<td>${esc(h.name)}<td>${esc(h.lop)}${h.dau ? `<td class="s d">${so(diem(h.dau))}<td class="s">${so(diem(h.cao))}<td class="s">${h.lan}${GH[khoi] ? '/' + GH[khoi] : ''}${h.qua ? ` <span class="qua">(quá ${h.qua})</span>` : ''}` : '<td class="s cho" colspan="3">Đang làm bài'}<td class="s">${h.tl ? `<button class="xtl" data-tl="${esc(h.key)}" aria-label="Xem bài tự luận của ${esc(h.name)}">${so(diemTL(h)[0])}/${diemTL(h)[1]} ý</button>` : ''}<td><button data-bo="${esc(h.key)}" title="Bỏ em này khỏi bảng" aria-label="Bỏ ${esc(h.name)} khỏi bảng">✕</button></tr>`).join('') || '<tr><td colspan="8">Chưa có em nào vào.</tr>';
+  $('tbody').innerHTML = hs.map((h, n) => `<tr><td class="s">${n + 1}<td>${esc(h.name)}<td>${esc(h.lop)}${h.dau ? `<td class="s d">${so(diem(h.dau))}<td class="s">${so(diem(h.cao))}<td class="s">${h.lan}${GH[khoi] ? '/' + GH[khoi] : ''}${h.qua ? ` <span class="qua">(quá ${h.qua})</span>` : ''}` : '<td class="s cho" colspan="3">' + dangLam(h)}<td class="s">${h.tl ? `<button class="xtl" data-tl="${esc(h.key)}" aria-label="Xem bài tự luận của ${esc(h.name)}">${so(diemTL(h)[0])}/${diemTL(h)[1]} ý</button>` : ''}<td><button data-bo="${esc(h.key)}" title="Bỏ em này khỏi bảng" aria-label="Bỏ ${esc(h.name)} khỏi bảng">✕</button></tr>`).join('') || '<tr><td colspan="8">Chưa có em nào vào.</tr>';
   $('#kho').innerHTML = kho_(nop).filter(x => x.pct < 100).slice(0, 10).map(x => `<button class="kho" data-cau="${x.q.id}"><b>${x.pct}%</b><span>Câu ${x.q.id + 1}. ${fmt(x.q.q)}</span></button>`).join('') || `<p style="padding:1em">${nop.length ? 'Các em làm đúng hết.' : 'Có bài nộp thì các câu nhiều em sai sẽ hiện ở đây.'}</p>`;
 }
+const dangLam = h => { const a = (h.dang || []).filter(Boolean); return a.length ? `Đã chấm ${a.length}/${h.dang.length} bài, đúng ${cong(a.map(x => x[0]))}/${cong(a.map(x => x[1]))} ý` : 'Đang làm bài'; };
+const diemTungBai = kq => bo.bai.filter(b => b.questions.length).map(b => { const g = cong(b.questions.map(q => kq.per[q.id])), t = cong(b.questions.map(DE.weight)); return Math.round(g / t * 100) / 10; });
 const kho_ = nop => { const c = nop.filter(h => h.dau.per.length === bo.count); return c.length ? tatCa(bo).map(q => ({ q, pct: Math.round(c.reduce((s, h) => s + h.dau.per[q.id], 0) / (c.length * DE.weight(q)) * 100) })).sort((a, b) => a.pct - b.pct) : []; };
 
 // ---------- Bài tự luận của từng em: xem bài làm, sửa điểm máy chấm ----------
@@ -163,6 +169,7 @@ function excel() {
   const f = taoExcel([
     { name: 'Điểm', head: 3, widths: [6, 28, 9, 19, 22, 10, 12, 12, 12, 12, ...qs.map(() => 7)], rows: [[bo.name + (loc ? ' – Lớp ' + loc : '')], ['Xuất lúc ' + new Date().toLocaleString('vi-VN')], ['STT', 'Họ và tên', 'Lớp', 'Trắc nghiệm lần 1', 'Trắc nghiệm cao nhất', 'Số lần nộp', 'Số ý đúng', 'Số bài tự luận', 'Ý tự luận đúng', 'Ý tự luận đã nộp', ...qs.map(q => 'Câu ' + (q.id + 1))], ...hs.map((h, n) => [n + 1, h.name, h.lop, ...(h.dau ? [diem(h.dau), diem(h.cao), h.lan, h.dau.got] : ['Chưa nộp', '', '', '']), ...(h.tl ? [diemTL(h)[2], diemTL(h)[0], diemTL(h)[1]] : ['', '', '']), ...(h.dau ? h.dau.per : [])])] },
     { name: 'Từng câu', head: 1, widths: [7, 90, 14], rows: [['Câu', 'Nội dung', 'Tỉ lệ đúng %'], ...kho_(hs.filter(h => h.dau)).sort((a, b) => a.q.id - b.q.id).map(x => [x.q.id + 1, x.q.q, x.pct])] },
+    { name: 'Từng bài', head: 1, widths: [28, 9, ...bo.bai.map(() => 14)], rows: [['Họ và tên', 'Lớp', ...bo.bai.filter(b => b.questions.length).map(b => b.ten)], ...hs.filter(h => h.dau?.per.length === bo.count).map(h => [h.name, h.lop, ...diemTungBai(h.dau)])] },
     ...(hs.some(h => h.tl) ? [{ name: 'Tự luận', head: 1, widths: [28, 9, 10, 12, 10, 18, 90], rows: [['Họ và tên', 'Lớp', 'Bài tập', 'Số ý đúng', 'Tổng ý', 'Điểm từng ý', 'Bài làm'], ...hs.flatMap(h => Object.entries(h.tl || {}).map(([no, x]) => [h.name, h.lop, +no, cong(x.d), x.d.length, x.d.map(so).join('; '), x.bai.replace(/\n+/g, ' | ')]))] }] : []),
   ]);
   const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = `diem-on-tap-hoa-${loc || khoi}.xlsx`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);

@@ -13,6 +13,8 @@ const conLuot = () => !gioiHan() || em.lan < gioiHan();
 // Số lượt đã nộp của từng tên, vẫn giữ khi em bấm Thoát
 const khoaTen = () => em.lop + '|' + em.name.toLocaleLowerCase('vi');
 const demLuot = () => { const o = kho.get('otLan') || {}; o[khoaTen()] = em.lan = Math.max(em.lan || 0, o[khoaTen()] || 0); kho.set('otLan', o); };
+// Lượt đang làm dở mà đã chấm vài bài: bấm Thoát rồi vào lại đúng tên thì làm tiếp, không được làm lại bài đã chấm
+const luuDo = v => { const o = kho.get('otDo') || {}; if (v) o[khoaTen()] = v; else delete o[khoaTen()]; kho.set('otDo', o); };
 let em = kho.get(khoa(MA || kho.get('otLop'))), bo = null, dangGui = false;
 const luu = () => { kho.set(khoa(em.khoi), em); kho.set('otLop', em.khoi); };
 const khoiCua = lop => (String(lop).match(/^\s*(?:lớp\s*)?([6-9])/i) || [])[1];
@@ -33,7 +35,7 @@ function vao(loi = '') {
     if (!khoi) return void ($('.loi').textContent = MA ? `Em nhập lớp của mình, ví dụ ${MA}A1.` : 'Em nhập lớp từ 6 đến 9, ví dụ 8A1.');
     if (MA && khoi !== MA) return void ($('.loi').textContent = `Mã này dành cho lớp ${MA}. Em học lớp ${khoi} thì quét mã của lớp ${khoi} nhé.`);
     em = { id: maMoi(), name, lop, khoi, p: 0, ans: {}, lan: 0, kq: null, cho: kho.get(khoa(khoi))?.cho || [] };
-    demLuot(); guiTin({ k: 'vao' }); mo();
+    Object.assign(em, kho.get('otDo')?.[khoaTen()]); demLuot(); guiTin({ k: 'vao' }); mo();
   };
 }
 
@@ -54,7 +56,7 @@ async function xaHang() {
 addEventListener('online', xaHang);
 function trangThai() {
   const t = $('.luu'); if (!t) return;
-  const con = em.cho.some(m => m.k !== 'vao');
+  const con = em.cho.some(m => m.k !== 'vao' && m.k !== 'bai');
   t.textContent = con ? 'Đang gửi điểm cho thầy, em đừng tắt trang này…' : 'Đã gửi điểm cho thầy.'; t.classList.toggle('hong', con);
 }
 
@@ -62,7 +64,7 @@ async function mo() {
   app.innerHTML = '<p class="cho">Đang mở nội dung ôn tập…</p>';
   try { [bo] = await Promise.all([taiBo(em.khoi), layGH()]); if (!em) return; } catch { app.innerHTML = '<div class="cho"><p>Không tải được nội dung. Em kiểm tra mạng nhé.</p><button class="nut" style="margin-top:16px">Thử lại</button></div>'; $('button', app).onclick = mo; return; }
   // Thầy đổi bộ câu hỏi thì bài làm dở bị lệch câu, nên làm lại từ đầu
-  if ((em.n ?? { 6: 16, 7: 15, 8: 25, 9: 27 }[em.khoi]) !== bo.count) { em.ans = {}; em.kq = null; em.p = 0; em.tl = {}; }
+  if ((em.n ?? { 6: 16, 7: 15, 8: 25, 9: 27 }[em.khoi]) !== bo.count) { em.ans = {}; em.kq = null; em.p = 0; em.tl = {}; em.cham = {}; }
   em.n = bo.count; demLuot(); luu();
   xaHang(); em.kq ? ketQua() : conLuot() ? trang() : hetLuot();
 }
@@ -73,11 +75,14 @@ function hetLuot() {
 }
 
 const daLam = q => { const v = em.ans[q.id]; return v != null && v !== '' && DE.complete(q, v); };
+const daCham = i => !!em.cham?.[i] || !bo.bai[i].questions.length;
+const diemBai = i => { const qs = bo.bai[i].questions, got = cong(qs.map(q => DE.grade(q, em.ans[q.id]))), total = cong(qs.map(DE.weight)); return { got, total, d: total ? Math.round(got / total * 100) / 10 : 0 }; };
+const nhanBai = t => (t.match(/^Bài\s*[\d–\- ]*\d/) || [t.slice(0, 14)])[0];
 function tienDo() {
   const qs = tatCa(bo);
   $('#dau').hidden = $('#bai').hidden = false;
   $('#ten').textContent = `${em.name} – ${em.lop}`; $('#tien').textContent = `Đã làm ${qs.filter(daLam).length}/${qs.length}`;
-  bo.bai.forEach((b, i) => { const n = $(`#bai [data-p="${i}"]`); n?.classList.toggle('du', b.questions.every(daLam)); });
+  bo.bai.forEach((b, i) => { const n = $(`#bai [data-p="${i}"]`); n?.classList.toggle('du', daCham(i) || b.questions.every(daLam)); });
 }
 const giai = s => s.explain ? `<p class="giai">${fmt(s.explain)}</p>` : '';
 const coCT = s => /<su[bp]>|→/.test(hienCT(s));
@@ -91,6 +96,7 @@ const oViet = t => {
   if (x) return `<div class="viet">${viet}${x.d ? kqTL(t, x.d) : '<p class="kqtl">Em đã xem lời giải nên bài này không chấm.</p>'}${loiGiai(t)}</div>`;
   return `<div class="viet" data-tl="${t.no}"><label>Bài làm của em<textarea rows="4" maxlength="1500" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Ví dụ gõ: Na2CO3 + 2HCl -> 2NaCl + CO2 + H2O">${esc(v)}</textarea></label><button type="button" class="nut mt" data-mt>Thêm mũi tên →</button><div class="ct" ${v.trim() ? '' : 'hidden'}>${hienCT(v)}</div><p class="loi" role="alert"></p><button type="button" class="nut chinh" data-cham>Nộp để máy chấm</button><button type="button" class="nut" data-lg>Em làm vào vở, xem lời giải</button></div>`;
 };
+const ketCau = q => { const g = DE.grade(q, em.ans[q.id]), w = DE.weight(q); return `<span class="kc ${g === w ? 'd' : 's'}">${g === w ? 'Đúng' : g ? `Đúng ${g}/${w} ý` : 'Chưa đúng'}</span>`; };
 function phuongAn(q, m, xong) {
   if (q.type === 'tn') return q.options.map((o, i) => { const c = xong ? (i === q.answer ? 'dung' : i === m ? 'sai' : '') : i === m ? 'chon' : ''; return `<button type="button" class="pa ${c}" data-i="${i}" ${xong ? 'disabled' : `aria-pressed="${i === m}"`}>${chuCai(i, i === m || (xong && i === q.answer))}<span>${fmt(o)}</span></button>`; }).join('');
   if (q.type === 'ds') return q.items.map((o, i) => xong
@@ -101,14 +107,14 @@ function phuongAn(q, m, xong) {
 }
 
 function trang() {
-  const p = em.p = Math.min(em.p, bo.bai.length - 1), b = bo.bai[p], cuoi = p === bo.bai.length - 1;
-  const nhan = t => (t.match(/^Bài\s*[\d–\- ]*\d/) || [t.slice(0, 14)])[0];
-  $('#bai').innerHTML = bo.bai.map((x, i) => `<button data-p="${i}" ${i === p ? 'aria-current="page"' : ''}>${esc(nhan(x.ten))}</button>`).join('');
+  const p = em.p = Math.min(em.p, bo.bai.length - 1), b = bo.bai[p], cuoi = p === bo.bai.length - 1, xong = !!em.cham?.[p], het = bo.bai.every((_, i) => daCham(i)), k = diemBai(p);
+  $('#bai').innerHTML = bo.bai.map((x, i) => `<button data-p="${i}" ${i === p ? 'aria-current="page"' : ''}>${esc(nhanBai(x.ten))}${em.cham?.[i] ? ` · ${diemBai(i).got}/${diemBai(i).total}` : ''}</button>`).join('');
   $('#bai').onclick = e => { const n = e.target.closest('button'); if (n) sang(+n.dataset.p); };
   app.innerHTML = `<h1>${esc(b.ten)}</h1>${b.slides.map(s => `<section class="the"><h2>${fmt(s.title)}</h2><ul>${s.points.map(x => `<li>${fmt(x)}</li>`).join('')}</ul></section>`).join('')}
-    ${b.questions.map(q => `<section class="cau" data-q="${q.id}"><p class="dong">Câu ${q.id + 1} · ${DANG[q.type]}</p><p class="hoi">${fmt(q.q)}</p><div class="tl">${phuongAn(q, em.ans[q.id])}</div></section>`).join('')}
+    ${b.questions.map(q => `<section class="cau" data-q="${q.id}"><p class="dong">Câu ${q.id + 1} · ${DANG[q.type]}${xong ? ketCau(q) : ''}</p><p class="hoi">${fmt(q.q)}</p><div class="tl">${phuongAn(q, em.ans[q.id], xong)}${xong ? giai(q) : ''}</div></section>`).join('')}
+    ${!b.questions.length ? '' : xong ? `<div class="kqbai" role="status"><p>Kết quả ${esc(nhanBai(b.ten))}</p><b>${so(k.d)} điểm</b><p>Đúng ${k.got}/${k.total} ý. Em kéo lên xem lại câu sai${cuoi ? '' : ', rồi sang bài tiếp theo'}.</p></div>` : `<div class="nuts"><button class="nut chinh" data-chambai>Chấm ${esc(nhanBai(b.ten))}</button></div>`}
     ${b.tl?.length ? `<h2 class="tltd">Bài tập tự luận</h2><p class="phu">Em gõ bài làm vào ô rồi bấm nộp, máy chấm từng ý và gửi cho thầy xem. Phần này tính riêng, không cộng vào điểm các câu hỏi.</p>${b.tl.map(t => `<section class="the tl" data-bt="${t.no}"><p class="dong">Bài tập ${t.no}</p><p class="hoi">${fmt(t.de)}</p>${t.y.map(x => `<p>${fmt(x)}</p>`).join('')}${oViet(t)}</section>`).join('')}` : ''}
-    <div class="nuts"><p class="phu">Làm xong các câu hỏi, em bấm nộp thì máy chấm điểm trắc nghiệm và hiện đáp án.</p>${gioiHan() ? `<p class="phu">Đây là lượt ${em.lan + 1}/${gioiHan()} của em.</p>` : ''}${cuoi ? '<button class="nut chinh" data-nop>Nộp bài, chấm trắc nghiệm</button>' : '<button class="nut chinh" data-sang="1">Sang bài tiếp theo</button>'}${p ? '<button class="nut" data-sang="-1">Về bài trước</button>' : ''}${cuoi ? '' : '<button class="nut" data-nop>Nộp bài, chấm trắc nghiệm</button>'}</div>`;
+    <div class="nuts">${gioiHan() ? `<p class="phu">Đây là lượt ${em.lan + 1}/${gioiHan()} của em.</p>` : ''}${cuoi ? '<button class="nut chinh" data-nop>Nộp bài, xem tổng kết</button>' : `<button class="nut ${xong || !b.questions.length ? 'chinh' : ''}" data-sang="1">Sang bài tiếp theo</button>`}${p ? '<button class="nut" data-sang="-1">Về bài trước</button>' : ''}${!cuoi && het ? '<button class="nut" data-nop>Nộp bài, xem tổng kết</button>' : ''}</div>`;
   tienDo(); scrollTo(0, 0); $('#bai [aria-current]').scrollIntoView({ inline: 'center', block: 'nearest' });
 }
 const sang = p => { em.p = p; em.kq = null; luu(); trang(); };
@@ -117,6 +123,7 @@ app.addEventListener('click', e => {
   if (n.hasAttribute('data-mt')) { const o = $('textarea', n.closest('.viet')); o.focus(); o.setRangeText(' → ', o.selectionStart, o.selectionEnd, 'end'); return void o.dispatchEvent(new Event('input', { bubbles: true })); }
   if (n.dataset.sang) return sang(em.p + +n.dataset.sang);
   if (n.hasAttribute('data-nop')) return nop();
+  if (n.hasAttribute('data-chambai')) return chamBai();
   if (n.hasAttribute('data-lai')) return lamLai(n);
   if (n.hasAttribute('data-xem')) return mo();
   const bt = n.closest('[data-bt]');
@@ -151,6 +158,14 @@ app.addEventListener('input', e => {
 // Bấm nút mũi tên mà không làm ẩn bàn phím
 app.addEventListener('pointerdown', e => { if (e.target.closest('[data-mt]')) e.preventDefault(); });
 
+// Chấm trắc nghiệm của bài đang mở, chấm rồi thì khoá lại và báo cho thầy biết đã làm tới đâu
+function chamBai() {
+  const con = bo.bai[em.p].questions.filter(q => !daLam(q));
+  if (con.length && !confirm(`Bài này em còn ${con.length} câu chưa làm xong (câu ${con.map(q => q.id + 1).join(', ')}). Chấm rồi thì không sửa được nữa. Vẫn chấm?`)) return;
+  (em.cham ||= {})[em.p] = 1;
+  guiTin({ k: 'bai', ds: bo.bai.map((b, i) => em.cham[i] ? [diemBai(i).got, diemBai(i).total] : null) });
+  trang(); $('.kqbai').scrollIntoView({ block: 'center' });
+}
 // Máy chấm một bài tập tự luận rồi gửi cho thầy
 function nopTL(t) {
   const bai = em.viet[maTL(t)].trim(), d = CHAM.cham(t, bai);
@@ -159,7 +174,7 @@ function nopTL(t) {
 async function lamLai(n) {
   n.disabled = true; await layGH(); if (!em?.kq) return;
   if (!conLuot()) return ketQua();
-  em.ans = {}; em.p = 0; em.kq = null; em.tl = {}; luu(); trang();
+  em.ans = {}; em.p = 0; em.kq = null; em.tl = {}; em.cham = {}; luu(); trang();
 }
 const tatTL = () => bo.bai.flatMap(b => b.tl || []);
 let dangNop = false;
@@ -173,26 +188,28 @@ async function nop() {
   if (nhac && !confirm(`Em còn ${nhac}. Vẫn nộp bài?`)) return;
   tatTL().forEach(t => { if (!tinh(t) && (em.viet?.[maTL(t)] || '').trim()) nopTL(t); }); // gõ rồi mà quên nộp
   const per = qs.map(q => DE.grade(q, em.ans[q.id])), w = qs.map(DE.weight), lan = em.lan + 1;
-  em.lan = lan; em.kq = { per, got: cong(per), total: cong(w) }; demLuot();
+  em.lan = lan; em.kq = { per, got: cong(per), total: cong(w) }; demLuot(); luuDo(null);
   guiTin({ k: 'nop', lan: em.lan, per, w }); ketQua();
 }
 function ketQua() {
   const { per, got, total } = em.kq, qs = tatCa(bo), tl = tatTL(), daTL = tl.map(tinh).filter(x => x?.d), gh = gioiHan();
   tienDo(); $('#bai').hidden = true;
   app.innerHTML = `<div class="diem"><p>Điểm trắc nghiệm lần ${em.lan}</p><b>${so(Math.round(got / total * 100) / 10)}</b><p>Đúng ${got}/${total} ý</p>${tl.length ? `<p>Tự luận: đã nộp ${daTL.length}/${tl.length} bài${daTL.length ? `, đúng ${so(cong(daTL.flatMap(x => x.d)))}/${cong(daTL.map(x => x.d.length))} ý` : ''}</p>` : ''}<p class="luu" role="status"></p></div>
-    <h2>Xem lại bài làm</h2>${qs.map((q, i) => { const w = DE.weight(q); return `<details class="${per[i] === w ? 'dat' : ''}"><summary>Câu ${i + 1}: <span>${per[i] === w ? 'Đúng' : per[i] ? `Đúng ${per[i]}/${w} ý` : 'Chưa đúng'}</span></summary><div><p class="hoi">${fmt(q.q)}</p>${phuongAn(q, em.ans[i], true)}${giai(q)}</div></details>`; }).join('')}
+    <h2>Tổng kết từng bài</h2><div class="tk">${bo.bai.map((b, i) => { if (!b.questions.length) return ''; const k = diemBai(i); return `<div class="${k.d >= 8 ? 'tot' : k.d < 5 ? 'yeu' : ''}"><span>${esc(b.ten)}</span><b>${so(k.d)}</b><small>Đúng ${k.got}/${k.total} ý${k.d < 5 ? ', cần ôn lại' : ''}</small></div>`; }).join('')}</div>
+    <h2>Xem lại bài làm</h2>${bo.bai.map(b => b.questions.length ? `<h3>${esc(b.ten)}</h3>` + b.questions.map(q => { const i = q.id; const w = DE.weight(q); return `<details class="${per[i] === w ? 'dat' : ''}"><summary>Câu ${i + 1}: <span>${per[i] === w ? 'Đúng' : per[i] ? `Đúng ${per[i]}/${w} ý` : 'Chưa đúng'}</span></summary><div><p class="hoi">${fmt(q.q)}</p>${phuongAn(q, em.ans[i], true)}${giai(q)}</div></details>`; }).join('') : '').join('')}
+    ${tl.length ? '<h3>Bài tập tự luận</h3>' : ''}
     ${tl.map(t => { const d = tinh(t)?.d; return `<details class="${d && cong(d) === d.length ? 'dat' : ''}"><summary>Bài tập ${t.no}: <span>${d ? `Đúng ${so(cong(d))}/${d.length} ý` : 'Không nộp'}</span></summary><div class="tl"><p class="hoi">${fmt(t.de)}</p>${t.y.map(x => `<p>${fmt(x)}</p>`).join('')}${d ? oViet(t) : loiGiai(t)}</div></details>`; }).join('')}
     <div class="nuts">${gh ? `<p class="phu">${conLuot() ? `Em còn ${gh - em.lan} lượt làm lại.` : `Em đã làm đủ ${gh} lượt. Muốn làm thêm, em xin thầy mở thêm lượt.`}</p>` : ''}<button class="nut ${conLuot() ? 'chinh' : ''}" data-lai>${conLuot() ? 'Làm lại từ đầu' : 'Kiểm tra lại lượt'}</button><button class="nut" data-doi>Bạn khác dùng máy này</button></div>`;
   trangThai(); scrollTo(0, 0);
 }
 // Xoá tài khoản trên máy này để nhập lại tên, lớp
 function hoiXoa() {
-  $('#hoiND').textContent = `Tên ${em.name}, lớp ${em.lop} và bài đang làm trên máy này sẽ mất.` + (em.cho.some(m => m.k !== 'vao') ? ' Bài vừa nộp chưa gửi xong cho thầy, em nên chờ có mạng rồi hãy xoá.' : em.lan ? ' Điểm và số lượt đã nộp vẫn còn.' : '');
+  $('#hoiND').textContent = `Tên ${em.name}, lớp ${em.lop} và bài đang làm trên máy này sẽ mất.` + (!em.kq && Object.keys(em.cham || {}).length ? ' Các bài đã chấm vẫn giữ: vào lại đúng tên này thì làm tiếp.' : '') + (em.cho.some(m => m.k !== 'vao') ? ' Bài vừa nộp chưa gửi xong cho thầy, em nên chờ có mạng rồi hãy xoá.' : em.lan ? ' Điểm và số lượt đã nộp vẫn còn.' : '');
   $('#hoiXoa').showModal();
 }
 $('#thoat').onclick = hoiXoa;
 $('#hoiXoa').onclick = e => {
-  if (e.target.closest('[data-xoa]')) { kho.set(khoa(em.khoi), null); em = null; $('#hoiXoa').close(); vao(); scrollTo(0, 0); }
+  if (e.target.closest('[data-xoa]')) { if (!em.kq && Object.keys(em.cham || {}).length) luuDo({ ans: em.ans, cham: em.cham, tl: em.tl, viet: em.viet, p: em.p, n: em.n }); kho.set(khoa(em.khoi), null); em = null; $('#hoiXoa').close(); vao(); scrollTo(0, 0); }
   else if (e.target.closest('[data-giu]')) $('#hoiXoa').close();
 };
 em?.id ? mo() : vao();
