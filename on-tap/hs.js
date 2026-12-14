@@ -101,7 +101,7 @@ app.addEventListener('click', e => {
   if (n.dataset.sang) return sang(em.p + +n.dataset.sang);
   if (n.hasAttribute('data-nop')) return nop();
   if (n.hasAttribute('data-lai')) { em.ans = {}; em.p = 0; em.kq = null; luu(); return trang(); }
-  if (n.hasAttribute('data-doi')) { if (confirm('Thoát để bạn khác dùng máy này?')) { kho.set(khoa(em.khoi), null); em = null; vao(); } return; }
+  if (n.hasAttribute('data-doi')) return hoiXoa();
   const c = n.closest('.cau'); if (!c) return;
   const q = tatCa(bo)[+c.dataset.q];
   if (n.dataset.i) { em.ans[q.id] = +n.dataset.i; $('.tl', c).innerHTML = phuongAn(q, em.ans[q.id]); $(`[data-i="${n.dataset.i}"]`, c).focus(); }
@@ -135,5 +135,15 @@ function ketQua() {
     <div class="nuts"><button class="nut chinh" data-lai>Làm lại từ đầu</button><button class="nut" data-doi>Bạn khác dùng máy này</button></div>`;
   trangThai(); scrollTo(0, 0);
 }
+// Xoá tài khoản trên máy này để nhập lại tên, lớp
+function hoiXoa() {
+  $('#hoiND').textContent = `Tên ${em.name}, lớp ${em.lop} và bài đang làm trên máy này sẽ mất.` + (em.cho.some(m => m.k === 'nop') ? ' Điểm vừa nộp chưa gửi xong cho thầy, em nên chờ có mạng rồi hãy xoá.' : em.lan ? ' Điểm đã nộp cho thầy vẫn còn.' : '');
+  $('#hoiXoa').showModal();
+}
+$('#thoat').onclick = hoiXoa;
+$('#hoiXoa').onclick = e => {
+  if (e.target.closest('[data-xoa]')) { kho.set(khoa(em.khoi), null); em = null; $('#hoiXoa').close(); vao(); scrollTo(0, 0); }
+  else if (e.target.closest('[data-giu]')) $('#hoiXoa').close();
+};
 em?.id ? mo() : vao();
 $('footer').innerHTML = chuChay();
