@@ -147,6 +147,30 @@ const ung = () => S.n.map((_, g) => g).filter(g => che === 'de' ? S.d[g] == null
 function tieng(f, t, luc = 0) {
   try { am ||= new AudioContext(); const o = am.createOscillator(), v = am.createGain(), x = am.currentTime + luc; o.type = 'triangle'; o.frequency.value = f; v.gain.setValueAtTime(.18, x); v.gain.exponentialRampToValueAtTime(.001, x + t); o.connect(v).connect(am.destination); o.start(x); o.stop(x + t); } catch {}
 }
+// Nhạc lúc quay, tự soạn và tự phát bằng máy: kèn và bass rộn ràng, 1,4 giây cuối trống dồn. Trả về hàm tắt nhạc.
+function nhac(x, ra, t0, lau) {
+  const tong = x.createGain(), nc = .2, n = Math.floor(lau / nc), don = Math.max(0, lau - 1.4);
+  tong.gain.value = .5; tong.connect(ra);
+  const on = x.createBuffer(1, x.sampleRate * .2, x.sampleRate), o = on.getChannelData(0); for (let i = 0; i < o.length; i++) o[i] = Math.random() * 2 - 1;
+  const bao = (t, to, dai) => { const v = x.createGain(); v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(to, t + .01); v.gain.exponentialRampToValueAtTime(.0001, t + dai); v.connect(tong); return v; };
+  const not = (m, t, dai, to, kieu, loc) => {
+    const s = x.createOscillator(), f = x.createBiquadFilter(); s.type = kieu; s.frequency.value = 440 * 2 ** ((m - 69) / 12); f.type = 'lowpass'; f.frequency.value = loc;
+    s.connect(f).connect(bao(t, to, dai)); s.start(t); s.stop(t + dai + .02);
+  };
+  const go = (t, to, dai, tan) => { const s = x.createBufferSource(), f = x.createBiquadFilter(); s.buffer = on; f.type = 'bandpass'; f.frequency.value = tan; s.connect(f).connect(bao(t, to, dai)); s.start(t); s.stop(t + dai + .02); };
+  const trong = t => { const s = x.createOscillator(); s.frequency.setValueAtTime(150, t); s.frequency.exponentialRampToValueAtTime(45, t + .12); s.connect(bao(t, .7, .16)); s.start(t); s.stop(t + .2); };
+  // mỗi ô nhịp 8 nốt móc đơn; 0 là nghỉ
+  const GIAI = [[72, 0, 76, 79, 0, 76, 81, 79], [77, 0, 81, 84, 0, 81, 79, 77], [74, 79, 0, 83, 81, 0, 79, 83], [84, 0, 83, 81, 79, 0, 77, 74]], HOP = [[48, 64, 67], [53, 65, 69], [43, 62, 67], [43, 65, 71]];
+  for (let i = 0; i < n; i++) {
+    const t = t0 + i * nc, b = Math.floor(i / 8) % 4, k = i % 8, m = GIAI[b][k], [tram, h1, h2] = HOP[b];
+    if (m) { not(m, t, .22, .3, 'sawtooth', 2600); not(m + 12, t, .12, .08, 'square', 4000); }
+    not(tram + (k % 4 === 2 ? 7 : k % 2 ? 12 : 0), t, .18, .4, 'triangle', 900);
+    if (k % 2) { not(h1, t, .1, .14, 'square', 1800); not(h2, t, .1, .14, 'square', 1800); go(t, .16, .05, 8000); } else trong(t);
+    if (k % 4 === 2) go(t, .45, .13, 1800);
+  }
+  for (let t = don; t < lau; t += .05) go(t0 + t, .1 + .6 * (t - don) / 1.4, .06, 1500);
+  return () => { const t = x.currentTime; tong.gain.cancelScheduledValues(t); tong.gain.setValueAtTime(.5, t); tong.gain.linearRampToValueAtTime(0, t + .08); setTimeout(() => tong.disconnect(), 300); };
+}
 function phat(g) {
   if (S.k) { S.d[g] = S.d.filter(x => x != null).length + 1; S.c[g] = bocDe(S.chon, S.dung, ngau); }
   else { const lan = i => S.d.filter(x => x === i).length, so8 = DE8.map((_, i) => i + 1), it = Math.min(...so8.map(lan)), con = so8.filter(i => lan(i) === it); S.d[g] = con[ngau(con.length)]; S.c[g] = 'e' + (S.d[g] - 1); }
@@ -157,10 +181,11 @@ function quay() {
   dangQuay = true;
   // kim ở đỉnh: một điểm ngẫu nhiên trong ô của nhóm g phải dừng dưới kim
   const g = u[ngau(u.length)], viec = che, w = 360 / S.n.length, dia = $('#dia'), it = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const dich = 360 - (g + .15 + Math.random() * .7) * w, tu = goc, den = dich + 360 * (it ? 1 : 6), lau = it ? 900 : 4800, t0 = performance.now();
-  let o = -1, xong = false;
+  const dich = 360 - (g + .15 + Math.random() * .7) * w, tu = goc, den = dich + 360 * (it ? 1 : 6), lau = it ? 900 : 6000, t0 = performance.now();
+  let o = -1, xong = false, tat = () => {};
+  try { am ||= new AudioContext(); am.resume(); tat = nhac(am, am.destination, am.currentTime + .03, lau / 1000); } catch {}
   veThe(); $('#bao').textContent = 'Đang quay…';
-  const het = () => { if (xong) return; xong = true; goc = dich; dia.setAttribute('transform', `rotate(${goc} 100 100)`); dangQuay = false; ketQua(g, viec); };
+  const het = () => { if (xong) return; xong = true; tat(); goc = dich; dia.setAttribute('transform', `rotate(${goc} 100 100)`); dangQuay = false; ketQua(g, viec); };
   const b = t => {
     if (xong) return;
     const k = Math.min(1, Math.max(0, t - t0) / lau), a = tu + (den - tu) * (1 - (1 - k) ** 4);
@@ -171,7 +196,7 @@ function quay() {
   requestAnimationFrame(b); setTimeout(het, lau + 400);
 }
 function ketQua(g, viec) {
-  [523, 659, 784, 1047].forEach((f, i) => tieng(f, .25, i * .11));
+  [523, 659, 784].forEach((f, i) => tieng(f, .2, i * .11)); [523, 659, 784, 1047].forEach(f => tieng(f, 1.4, .36));
   if (viec === 'de') { phat(g); day(); } else { S.goi.push(g); luu(); }
   veThe(); mo = null;
   hop.innerHTML = `<div class="trung"><h2 style="color:${mau(g)}">${esc(S.n[g])}</h2><p>${viec === 'de' ? `Nhận đề số ${S.d[g]}, làm trong ${S.phut} phút` : 'Mời nhóm lên trình bày bài làm'}</p><div class="hang">${viec === 'de' ? '<button class="nut chinh" data-v="dong">Quay tiếp</button>' : `<button class="nut chinh" data-g="${g}">Mở bài của nhóm</button>`}</div></div>`;
