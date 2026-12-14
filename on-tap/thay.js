@@ -113,9 +113,23 @@ function excel() {
   ]);
   const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = `diem-on-tap-hoa-${loc || khoi}.xlsx`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
+// Điện thoại: mở toàn màn hình rồi khoá chiều ngang, tivi đang chiếu sẽ ngang theo.
+// iPhone và vài trình duyệt không cho trang tự xoay thì nhắc thầy xoay tay.
+const dienThoai = () => matchMedia('(pointer: coarse)').matches;
+async function xoayNgang() {
+  const g = document.documentElement, mo = g.requestFullscreen || g.webkitRequestFullscreen;
+  try { await mo?.call(g, { navigationUI: 'hide' }); } catch {}
+  if (!dienThoai()) return;
+  try { await screen.orientation.lock('landscape'); $('#xoayLoi').textContent = ''; }
+  catch { $('#xoayLoi').textContent = 'Máy này không cho trang tự xoay. Thầy bật "Tự động xoay" (iPhone: tắt khoá hướng dọc) rồi cầm ngang điện thoại. Nếu đang mở trong Zalo, thầy mở lại bằng Chrome.'; }
+}
+$('#xoay').onclick = e => {
+  if (e.target.closest('[data-xoay]')) xoayNgang();
+  else if (e.target.closest('[data-doc]')) $('#xoay').hidden = true;
+};
 const viec = {
   dau: () => { man = 'dau'; ve(); }, noi: () => { man = 'noi'; ve(); }, bang: () => { man = 'bang'; ve(); }, excel,
-  full: () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(),
+  full: () => document.fullscreenElement ? document.exitFullscreen() : xoayNgang(),
   qr: () => { $('#qrTo').innerHTML = `<p class="dai"><b>Mã của lớp ${khoi}</b><br>${esc(gonLink())}</p><div class="qr">${qr(link())}</div><button class="nut" style="margin-top:12px" autofocus>Đóng</button>`; $('#qrTo').showModal(); },
   tiep: () => {
     if (man === 'dau') man = 'noi'; else if (man !== 'noi') return;
@@ -138,7 +152,7 @@ app.onchange = e => {
   else if (e.target.id === 'locLop') { loc = e.target.value; soLieu(); }
 };
 addEventListener('keydown', e => {
-  if ($('#qrTo').open || e.repeat || e.ctrlKey || e.altKey || e.target.tagName === 'SELECT') return;
+  if (e.target.closest?.('#xoay') || $('#qrTo').open || e.repeat || e.ctrlKey || e.altKey || e.target.tagName === 'SELECT') return;
   if ([' ', 'ArrowRight', 'PageDown'].includes(e.key)) { if (e.key === ' ' && e.target.tagName === 'BUTTON') return; e.preventDefault(); viec.tiep(); }
   else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); viec.lui(); }
 });

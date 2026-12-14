@@ -79,3 +79,9 @@ dialog .qr{width:calc(var(--u)*42);border:0;margin:auto}dialog p{font-size:calc(
 #qrTo{overflow:hidden}#qrTo .qr{width:min(76vw,62vh);margin:auto}#qrTo .qr svg{display:block;width:100%;height:auto}
 .chan div.gian{min-width:0}.chan .nhat,.chan .nut{flex-shrink:0}
 .tc{grid-template-columns:minmax(0,1fr)}
+/* ---- Điện thoại chiếu lên tivi ---- */
+@supports(height:100dvh){:root{--u:min(1vw,1.78dvh)}.tc{height:100dvh}}
+#xoay{display:none}
+@media (orientation:portrait) and (pointer:coarse){#xoay{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:24px;background:var(--giay);text-align:center;font-size:18px}
+#xoay h1{font-size:30px;color:var(--muc)}#xoay .nut{min-height:56px;white-space:normal}#xoay .chinh{font-size:20px;min-height:72px}#xoayLoi{color:var(--do);font-weight:600}#xoayLoi:empty{display:none}}
+@media (orientation:landscape) and (pointer:coarse) and (max-height:520px){.thanh button{min-height:32px;font-size:12px}.chan .nut,.chan select{min-height:38px;font-size:14px}.chan .nut{padding:0 14px}}
