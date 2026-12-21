@@ -91,20 +91,42 @@ function parse(text) {
 const SUBS = '₀₁₂₃₄₅₆₇₈₉';
 const norm = s => String(s).replace(/[₀-₉]/g, c => SUBS.indexOf(c)).toLowerCase().replace(/đ/g, 'd')
   .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[\s.;!_{}]+$/g, '').replace(/[\s_{}]+/g, '').replace(/[−–]/g, '-');
-const num = s => {
-  const m = norm(s).match(/^([+-]?\d+(?:[.,]\d+)?)(.*)$/);
-  return m && { v: parseFloat(m[1].replace(',', '.')), unit: m[2] };
-};
 
+// ---- Trả lời ngắn: chấm theo số, chữ đi kèm ("10 nguyên tử hydrogen", "m = 10 gam NaOH") không làm sai ----
+const DVI = { g: ['g', 1], gam: ['g', 1], gram: ['g', 1], gr: ['g', 1], kg: ['g', 1000], mg: ['g', .001], l: ['l', 1], lit: ['l', 1], dm3: ['l', 1], ml: ['l', .001], cm3: ['l', .001],
+  mol: ['mol', 1], m: ['M', 1], 'mol/l': ['M', 1], 'mol/lit': ['M', 1], amu: ['amu', 1], dvc: ['amu', 1], u: ['amu', 1], '%': ['%', 1], 'phan tram': ['%', 1], '°c': ['do', 1], '°': ['do', 1], oc: ['do', 1], do: ['do', 1], 'do c': ['do', 1], 'g/mol': ['gmol', 1] };
+const DVI_RE = new RegExp('^\\s*\\(?\\s*(' + Object.keys(DVI).sort((a, b) => b.length - a.length).join('|') + ')(?![a-z0-9/])');
+const HAT = [['hydrogen', 'hidrogen', 'hydro', 'hidro', 'h'], ['carbon', 'cacbon', 'c'], ['oxygen', 'oxigen', 'oxi', 'oxy', 'o'], ['nitrogen', 'nito', 'n'], ['electron', 'e'], ['proton', 'p'], ['neutron', 'notron', 'n'], ['phan tu'], ['nguyen to']];
+const SO_CHU = ['khong', 'mot', 'hai', 'ba', 'bon', 'nam', 'sau', 'bay', 'tam', 'chin', 'muoi', 'muoi mot', 'muoi hai'];
+const thuong = s => String(s).normalize('NFC').replace(/[₀-₉]/g, c => SUBS.indexOf(c)).replace(/[º˚ᵒ⁰]/g, '°').replace(/³/g, '3').toLowerCase().replace(/đ/g, 'd').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .replace(/[_{}]/g, '').replace(/[−–—]/g, '-').replace(/\s+/g, ' ').trim();
+const coTu = (s, t) => new RegExp('(?<![a-z])' + t + '(?![a-z0-9])').test(s);
+// Đọc con số học sinh trả lời: { v, dv: đơn vị nếu có, sau: chữ đi kèm }
+function docSo(val) {
+  let s = thuong(val).split(/[=≈>:]/).pop().trim();
+  if (!/(?<![a-z\d])\d/.test(s)) { const i = SO_CHU.reduce((k, t, j) => new RegExp('^(?:co |la )?' + t + '(?![a-z])').test(s) ? j : k, -1); if (i >= 0) s = s.replace(new RegExp('^(?:co |la )?' + SO_CHU[i]), i); }
+  const so = [...s.matchAll(/(?<![a-z\d.,)(])[+-]?\d+(?:[.,]\d+)?/g)];
+  if (so.length !== 1) return null;
+  const sau = s.slice(so[0].index + so[0][0].length), d = sau.match(DVI_RE);
+  return { v: parseFloat(so[0][0].replace(',', '.')), dv: d ? d[1] : '', sau: s.slice(0, so[0].index) + ' ' + (d ? sau.slice(d[0].length) : sau) };
+}
 function matchShort(q, val) {
   const a = norm(val);
   if (!a) return false;
-  const units = q.accepts.map(num).filter(Boolean).map(n => n.unit);
+  if (q.accepts.some(x => norm(x) === a)) return true;
+  const m = docSo(val), cau = thuong(q.q), hoi = (cau.split('bao nhieu')[1] || '').replace(/[?(].*$/, '').trim() || cau;
   return q.accepts.some(x => {
-    if (norm(x) === a) return true;
-    const n = num(x), m = num(val);
-    // Đúng số là được; đơn vị có thể bỏ trống nhưng không được ghi sai
-    return !!(n && m && /^[^\d]*$/.test(n.unit) && Math.abs(n.v - m.v) < 1e-9 && (m.unit === '' || units.includes(m.unit)));
+    const n = /^[+-]?\d/.test(x) ? docSo(x) : null;
+    if (n) {
+      if (!m || coTu(m.sau, 'khong') || /[+*×:/]/.test(m.sau)) return false;
+      const bang = (p, r) => Math.abs(p - r) < 1e-9;
+      if (n.dv) return m.dv ? DVI[m.dv][0] === DVI[n.dv][0] && bang(m.v * DVI[m.dv][1], n.v * DVI[n.dv][1]) : bang(m.v, n.v); // bỏ trống đơn vị vẫn được, ghi sai thì không
+      // đáp án là số đếm: chỉ sai khi kèm đơn vị đo, hoặc nói sang loại hạt khác với loại đang hỏi
+      return bang(m.v, n.v) && !m.dv && !HAT.some(h => h.some(t => coTu(m.sau, t)) && !h.some(t => coTu(hoi, t)));
+    }
+    // đáp án là chữ: chỉ được thêm từ đệm hoặc từ có sẵn trong câu hỏi
+    const t = thuong(x), s = thuong(val).replace(/[.,;!:()]+/g, ' ').replace(/\s+/g, ' ').trim();
+    return coTu(s, t) && s.replace(t, ' ').split(' ').filter(Boolean).every(w => w !== 'khong' && (['phuong', 'phap', 'pp', 'la', 'dung', 'dich', 'dd', 'chat', 'cach', 'bang', 'thuoc', 'thu'].includes(w) || coTu(cau, w)));
   });
 }
 

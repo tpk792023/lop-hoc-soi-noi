@@ -3,11 +3,11 @@
 // phương trình hoá học, tỉ lệ số phân tử, hoặc đáp số cuối của từng ý a), b), c).
 // Máy chỉ dò ý đúng trong bài làm, thầy xem lại và sửa được.
 const CHAM = (() => {
-  const DOI = { kg: ['g', 1000], g: ['g', 1], gam: ['g', 1], l: ['l', 1], lít: ['l', 1], lit: ['l', 1], ml: ['l', .001], mol: ['mol', 1], m: ['M', 1], 'mol/l': ['M', 1], '%': ['%', 1] };
-  const SO = '(\\d+(?:[.,]\\d+)?)', DV = '(g/mol|gam/mol|g/ml|mol/l|kg|gam|g|mol|ml|lít|lit|l|m|%)';
+  const DOI = { kg: ['g', 1000], g: ['g', 1], gam: ['g', 1], gram: ['g', 1], gr: ['g', 1], dm3: ['l', 1], cm3: ['l', .001], 'mol/lít': ['M', 1], 'mol/lit': ['M', 1], l: ['l', 1], lít: ['l', 1], lit: ['l', 1], ml: ['l', .001], mol: ['mol', 1], m: ['M', 1], 'mol/l': ['M', 1], '%': ['%', 1] };
+  const SO = '(\\d+(?:[.,]\\d+)?)', DV = '(g/mol|gam/mol|g/ml|mol/lít|mol/lit|mol/l|kg|gam|gram|gr|g|mol|ml|dm3|cm3|lít|lit|l|m|%)';
   const so_ = s => parseFloat(s.replace(',', '.'));
   // "23 000" viết tách hàng nghìn, ngoặc quanh đơn vị, chỉ số _{..}
-  const sach = s => s.normalize('NFC').replace(/_\{([^}]*)\}/g, '$1').replace(/(\d) (?=\d{3}(?!\d))/g, '$1').replace(/[−–—]/g, '-');
+  const sach = s => s.normalize('NFC').replace(/[₀-₉]/g, c => '₀₁₂₃₄₅₆₇₈₉'.indexOf(c)).replace(/[\u200b-\u200d\ufeff]/g, '').replace(/³/g, '3').replace(/_\{([^}]*)\}/g, '$1').replace(/(\d) (?=\d{3}(?!\d))/g, '$1').replace(/[−–—]/g, '-');
 
   // ---- Phương trình: so theo số nguyên tử nên CH3COOH hay C2H4O2 đều được ----
   function nguyenTu(f) {
@@ -26,22 +26,31 @@ const CHAM = (() => {
     };
     const o = doc(); return o && i === f.length && Object.keys(o).length ? Object.keys(o).sort().map(k => k + o[k]).join('') : null;
   }
-  const CHAT = '(\\d+(?:[.,]\\d+)?(?:/\\d+)?)?\\s*([A-Z(][A-Za-z0-9()-]*)';
-  function ve(s, trai) {
-    const p = s.split('+'), o = {};
-    for (let j = 0; j < p.length; j++) {
-      const m = p[j].match(new RegExp(trai && !j ? `(?:^|[\\s:;.)])${CHAT}\\s*$` : !trai && j === p.length - 1 ? `^\\s*${CHAT}(?![A-Za-z0-9])` : `^\\s*${CHAT}\\s*$`));
-      if (!m) return null;
-      const k = nguyenTu(m[2].replace(/^\(([^()]*)\)$/, '$1')); if (!k) return null;
-      const [a, b] = (m[1] || '1').split('/'); o[k] = (o[k] || 0) + so_(a) / (b ? +b : 1);
+  // Trong một dòng, lấy ra mọi dãy "chất + chất + …" ở hai bên mũi tên. Điều kiện phản ứng (t°, men rượu, 30-35°C…)
+  // ghi trước, sau hay ngay trên mũi tên đều không ảnh hưởng.
+  const HS = '\\d+(?:[.,]\\d+)?(?:/\\d+)?', CT = '(?:[A-Z][a-z]?\\d*|\\((?=[^()]*[A-Z])|\\)\\d*|[-=](?=[A-Z(]))+(?![\\p{L}\\d])';
+  const DAY = new RegExp(`(?<![\\p{L}\\d.,/])(?:${HS})?\\s*${CT}(?:\\s*\\+\\s*(?:${HS})?\\s*${CT})*`, 'gu'), MOT = new RegExp(`^\\s*(${HS})?\\s*(\\S+)\\s*$`);
+  function ve(s) {
+    const ra = [];
+    for (const m of s.matchAll(DAY)) {
+      if (/\+\s*$/.test(s.slice(0, m.index)) || /^\s*\+/.test(s.slice(m.index + m[0].length))) continue; // còn chất viết sai ở cạnh
+      const o = {}; let ok = true;
+      for (const c of m[0].split('+')) {
+        const x = c.match(MOT), k = x && nguyenTu(x[2].replace(/^\(([^()]*)\)$/, '$1')); if (!k) { ok = false; break; }
+        const [a, b] = (x[1] || '1').split('/'); o[k] = (o[k] || 0) + so_(a) / (b ? +b : 1);
+      }
+      if (ok) ra.push(o);
     }
-    return o;
+    return ra;
   }
   function docPT(dong) {
-    const s = sach(dong).replace(/[↑↓]/g, ' ').replace(/\((?:k|l|r|dd|t|to|t°|t0)\)/gi, ' ').replace(/\s*(?:⟶|⇌|=>|-+>)\s*/g, '→');
-    const p = s.includes('→') ? s.split('→') : s.split('=');
-    if (p.length !== 2) return null;
-    const a = ve(p[0], true), b = ve(p[1], false); return a && b && [a, b];
+    const s = sach(dong).replace(/[↑↓]/g, ' ').replace(/\((?:k|l|r|h|g|s|aq|dd|t|to|t°|t0)\)/gi, ' ').replace(/\s*(?:⟶|⇌|⇄|[-=~]*>+)\s*/g, ' → ')
+      .replace(/t\s*\^?[°º˚ᵒ⁰o0](?=[-=~\s]*→)/g, ' ').replace(/(?<![\p{L}\d])t\s*\^?[°º˚ᵒ⁰o0](?:C(?![\p{L}\d]))?/gu, ' ')
+      .replace(/\+\s*(?:Q(?![\p{L}\d])|nhiệt|năng lượng)/giu, ' ').replace(/(\p{Ll}{2})(?=\d)/gu, '$1 ');
+    const ra = [], ghep = (a, b) => { for (const x of ve(a)) for (const y of ve(b)) ra.push([x, y]); };
+    if (s.includes('→')) { const p = s.split('→'); for (let i = 1; i < p.length; i++) ghep(p[i - 1], p[i]); }
+    else for (let i = s.indexOf('='); i >= 0; i = s.indexOf('=', i + 1)) ghep(s.slice(0, i), s.slice(i + 1));
+    return ra;
   }
   function soPT(dung, em) {
     const t = [];
@@ -54,27 +63,34 @@ const CHAM = (() => {
   }
 
   // ---- Đáp số: số đứng sau dấu =, không phải số đang tính dở ----
+  // "18.000" có thể là 18 000 hoặc 18,000: giữ cả hai cách đọc
+  const hai = s => /^[1-9]\d{0,2}\.\d{3}$/.test(s) ? { v: so_(s), v2: +s.replace('.', '') } : { v: so_(s) };
   function cacSo(bai) {
-    const ra = [], r = new RegExp(`(?:^|[=≈~;]|\\p{L}\\s*:|\\s(?:là|được)(?!\\p{L})|(?:^|\\s)[a-d]\\s*\\))\\s*(?=${SO})`, 'giu');
+    const ra = [], r = new RegExp(`(?:^|[=≈~≃≅;>→]|\\p{L}\\s*:|\\s(?:là|được|bằng|khoảng)(?!\\p{L})|(?:^|\\s)[a-d]\\s*\\))\\s*(?=${SO})`, 'giu');
     // bỏ các khối lượng nguyên tử chép từ đề (O = 16; C = 12)
-    for (const d of sach(bai).replace(/(^|[^\p{L}\d])(?:H|C|O|N|S|K|Na|Cl|Ca|Cu|Fe|Al|Zn)\s*=\s*\d+(?:[.,]\d+)?(?=\s*(?:[;,)\n]|$))/gu, '$1').split(/\n/)) {
+    for (const d of sach(bai).replace(/(^|[^\p{L}\d])(?:H\s*=\s*1|C\s*=\s*12|O\s*=\s*16|N\s*=\s*14|S\s*=\s*32|K\s*=\s*39|Na\s*=\s*23|Cl\s*=\s*35[.,]5|Ca\s*=\s*40|Cu\s*=\s*64|Fe\s*=\s*56|Al\s*=\s*27|Zn\s*=\s*65)(?=\s*(?:[;,)\n]|$))/gu, '$1').split(/\n/)) {
       let m; r.lastIndex = 0;
       while ((m = r.exec(d))) {
         const sau = d.slice(m.index + m[0].length), x = sau.match(new RegExp(`^${SO}\\s*(?:\\(\\s*)?${DV}?(?![\\p{L}/])\\s*\\)?`, 'iu'));
         if (!m[0]) r.lastIndex++;
         if (!x || /^\s*(?:[.,]?\d|[.+x×*:/-]\s*[\d(])/i.test(sau.slice(x[0].length))) continue;
-        ra.push({ v: so_(x[1]), dv: x[2] ? x[2].toLowerCase() : '' });
+        ra.push({ ...hai(x[1]), dv: x[2] ? x[2].toLowerCase() : '' });
       }
     }
     return ra;
   }
   const gan = (a, b) => Math.abs(a - b) <= Math.abs(b) * .01 + 1e-9;
-  function coSo(can, bai) {
-    const [loai, he] = DOI[can.dv], goc = can.v * he;
-    return cacSo(bai).some(x => {
-      if (x.dv) { const d = DOI[x.dv]; return !!d && d[0] === loai && gan(x.v * d[1], goc); }
-      return Object.values(DOI).some(d => d[0] === loai && gan(x.v * d[1], goc)) && (gan(x.v, can.v) || gan(x.v, goc) || loai === 'l' && gan(x.v, goc * 1000));
-    });
+  // Số có kèm đơn vị nằm giữa câu ("cần 12,395 lít oxygen"), trừ các số của đề bài
+  function soTrongCau(bai, de) {
+    const tim = s => [...sach(s).matchAll(new RegExp(`(?<![\\p{L}\\d.,]|[.+x×*:/-]\\s*)${SO}\\s*(?:\\(\\s*)?${DV}(?![\\p{L}/\\d])(?!\\s*\\)?\\s*[.+x×*:/-]\\s*[\\d(])`, 'giu'))].map(x => ({ ...hai(x[1]), dv: x[2].toLowerCase() }));
+    const cho = tim(de); return tim(bai).filter(x => !cho.some(c => c.v === x.v && DOI[c.dv]?.[0] === DOI[x.dv]?.[0]));
+  }
+  function coSo(can, bai, de) {
+    const [loai, he] = DOI[can.dv], goc = can.v * he, dung = (v, dv) => {
+      if (dv) { const d = DOI[dv]; return !!d && d[0] === loai && gan(v * d[1], goc); }
+      return Object.values(DOI).some(d => d[0] === loai && gan(v * d[1], goc)) && (gan(v, can.v) || gan(v, goc) || loai === 'l' && gan(v, goc * 1000));
+    };
+    return [...cacSo(bai), ...(de === undefined ? [] : soTrongCau(bai, de))].some(x => dung(x.v, x.dv) || x.v2 && dung(x.v2, x.dv));
   }
 
   // ---- Các ý của một bài ----
@@ -97,10 +113,13 @@ const CHAM = (() => {
   }
   function cham(t, bai) {
     bai = String(bai || '');
+    const de = [t.de, ...t.y].join('\n'), pt = [...bai.split(/[\n;]/), bai.replace(/\s*\n\s*/g, ' ')].flatMap(docPT);
+    // bỏ chữ và công thức để còn "1 : 5 : 3 : 4"
+    const tiLe = sach(bai).replace(/(\d)\s*\//g, '$1:').replace(/(\d*)((?:[A-Z][a-z]?\d*|\([A-Z][A-Za-z0-9]*\)\d*)+)(?![\p{L}\d])/gu, '$1 ').replace(/\p{L}+/gu, ' ').replace(/[ \t]*:[ \t]*/g, ':');
     return y(t).map(c => {
-      if (c.loai === 'pt') { const d = docPT(c.can); return Math.max(0, ...bai.split(/[\n;]/).map(docPT).filter(Boolean).map(e => soPT(d, e))); }
-      if (c.loai === 'tl') { const n = c.can.split(/\s*:\s*/); return new RegExp(`(?:^|[^\\d.,:]|[^\\d:]\\s)\\s*${n.join('\\s*:\\s*')}(?!\\s*:|[.,]?\\d)`).test(bai.replace(/(\d)\s+:/g, '$1:').replace(/:\s+/g, ':')) ? 1 : 0; }
-      return c.loai === 'so' && coSo(c.so, bai) ? 1 : 0;
+      if (c.loai === 'pt') { const d = docPT(c.can)[0]; return Math.max(0, ...pt.map(e => soPT(d, e))); }
+      if (c.loai === 'tl') return new RegExp(`(?<![\\d.,:])${c.can.split(/\s*:\s*/).join(':')}(?!:|[.,]?\\d)`).test(tiLe) ? 1 : 0;
+      return c.loai === 'so' && coSo(c.so, bai, de) ? 1 : 0;
     });
   }
   return { y, cham };
