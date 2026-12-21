@@ -39,10 +39,10 @@ function chamPT(dung, em, diem) {
   if (!(t[0] > 0) || t.some(x => Math.abs(x - t[0]) > 1e-9)) return nua;
   return t[0] === 1 ? diem : nua + (nua > .5 ? .5 : .25); // đúng tỉ lệ nhưng chưa tối giản
 }
-function chamTL(t, bai) {
+function chamTL(t, bai, de) {
   bai = String(bai || ''); const s = CHAM.sach(bai);
   const co = v => new RegExp(`(?<![\\d.,])${String(v).replace('.', '[.,]')}0*(?![\\d]|[.,]\\d)`).test(s);
-  const cm = CHAM.coSo({ v: t.CM, dv: 'm' }, bai), n = CHAM.coSo({ v: t.n, dv: 'mol' }, bai);
+  const cm = CHAM.coSo({ v: t.CM, dv: 'm' }, bai, de), n = CHAM.coSo({ v: t.n, dv: 'mol' }, bai, de);
   return [cm || co(t.V), n || CHAM.cacSo(bai).some(x => gan(x.v, t.M) && ['', 'g', 'gam', 'g/mol', 'gam/mol'].includes(x.dv)), n, cm];
 }
 // Các ý tự luận để thầy cho điểm: [{ d: điểm tối đa, giai: chữ hiện ra }], và lời giải đầy đủ nếu có
@@ -58,7 +58,7 @@ function chamCau(x, a) {
   if (x.loai === 'pt') return { d: chamPT(dungPT(x), a, x.diem) };
   if (x.loai === 'bt') return { d: gan(docSo(a), DA[x.da[0]].bt[x.da[1]][0]) ? x.diem : 0 };
   if (x.loai !== 'tl') return { d: x.diem * window.DE.grade(x.q, a ?? undefined) / window.DE.weight(x.q) };
-  const y = yTL(x), may = x.t ? CHAM.cham(x.t, a) : chamTL(DA[x.da[0]].tl, a).map(Number), b = y.map((v, i) => tron(v.d * may[v.i ?? i]));
+  const y = yTL(x), may = x.t ? CHAM.cham(x.t, a) : chamTL(DA[x.da[0]].tl, a, x.de).map(Number), b = y.map((v, i) => tron(v.d * may[v.i ?? i]));
   return { d: b.reduce((s, v) => s + v, 0), b };
 }
 function chamBai(cau, a) { const k = cau.map((x, i) => chamCau(x, a[i])); return { d: k.map(x => x.d), b: k.find(x => x.b)?.b || [] }; }

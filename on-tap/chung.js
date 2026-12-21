@@ -45,3 +45,19 @@ async function docCD() {
   if (!o || typeof o !== 'object') return null;
   return { ts: x.ts, gh: Object.fromEntries(Object.keys(BO).map(k => [k, Number.isInteger(o[k]) && o[k] > 0 && o[k] < 100 ? o[k] : 0])) };
 }
+// Ảnh bài làm: cất trong IndexedDB của máy (localStorage quá nhỏ), gửi qua máy chủ, mỗi ảnh một kênh riêng có tên ngẫu nhiên
+const KENH_ANH = 'ontapanh-', maAnhOK = x => typeof x === 'string' && /^[a-z0-9]{12,24}$/.test(x), anhOK = s => typeof s === 'string' && s.length < 950000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(s);
+const khoAnh = (() => {
+  const tam = new Map(); let db;
+  const mo = () => db ||= new Promise((ok, loi) => { const q = indexedDB.open('ontap-anh', 1); q.onupgradeneeded = () => q.result.createObjectStore('anh'); q.onsuccess = () => ok(q.result); q.onerror = () => loi(q.error); });
+  const lam = async (che, f) => { const d = await mo(); return new Promise((ok, loi) => { const t = d.transaction('anh', che), q = f(t.objectStore('anh')); t.oncomplete = () => ok(q.result); t.onerror = t.onabort = () => loi(t.error); }); };
+  return { // trình duyệt không cho cất thì giữ tạm trong bộ nhớ tới khi tắt trang
+    get: async k => tam.get(k) ?? await lam('readonly', s => s.get(k)).catch(() => undefined),
+    set: async (k, v) => { try { await lam('readwrite', s => s.put(v, k)); } catch { tam.set(k, v); } },
+    del: async k => { tam.delete(k); try { await lam('readwrite', s => s.delete(k)); } catch {} },
+    xoaHet: async () => { tam.clear(); try { await lam('readwrite', s => s.clear()); } catch {} },
+  };
+})();
+async function hienAnh(goc = document) {
+  for (const o of $$('img[data-anh]:not([src])', goc)) { const s = await khoAnh.get(o.dataset.anh); if (s) o.src = s; else o.closest('figure')?.classList.add('mat'); }
+}
