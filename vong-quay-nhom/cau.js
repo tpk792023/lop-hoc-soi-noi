@@ -15,18 +15,18 @@ const TEN = { tn: 'Nhiều lựa chọn', ds: 'Đúng hay sai', tln: 'Trả lờ
 const NHIEU = ['CO', 'H2', 'O', 'CH4', 'C2H6', 'C', 'H', 'HCl', 'C2H4', 'NaCl', 'CaO', 'Cl2'];
 // Bài tự luận có ý a) là viết phương trình thì tách ý đó thành câu ghép bảng công thức
 function tachTL(t) {
-  const m = (t.giai[0] || '').match(/^a\)\s*(.*→.*?)(?:\s*\(điều kiện.*)?$/);
+  const m = (t.giai[0] || '').match(/^a\)\s*(.*→.*?)(?:\s*\(điều kiện:?\s*(.*?)\))?$/);
   if (!m || t.y.length < 2) return [{ loai: 'tl', ten: 'Tự luận', diem: 4, de: t.de, y: t.y, t }];
   const pt = m[1].trim(), chat = pt.split(/ → | \+ /).map(c => c.replace(/^\d+/, '')), them = NHIEU.filter(c => !chat.includes(c)), d = t.y.length > 2 ? 1 : 2;
   const bang = [...chat, ...[0, 1, 2].map(i => them[(t.no * 2 + i * 3) % them.length])];
-  return [{ loai: 'pt', ten: 'Lập phương trình hoá học', diem: d, de: t.de, y: [t.y[0]], bang: [...new Set(bang)].sort(), pt },
+  return [{ loai: 'pt', ten: 'Lập phương trình hoá học', diem: d, de: t.de, y: [t.y[0]], bang: [...new Set(bang)].sort(), pt, dk: m[2] },
     { loai: 'tl', ten: 'Tự luận, tiếp câu trên', diem: 4 - d, de: t.de, y: t.y.slice(1), t, tach: true }];
 }
 function cauCua(c) {
   if (c[0] === 'e') {
     const i = +c.slice(1), d = DE8[i];
     return [
-      ...d.pt.map((s, j) => ({ loai: 'pt', ten: 'Lập phương trình hoá học', diem: 1.5, de: s.de, y: [], bang: s.bang.split(' '), da: [i, j] })),
+      ...d.pt.map((s, j) => ({ loai: 'pt', ten: 'Lập phương trình hoá học', diem: 1.5, de: s.de, y: [], bang: s.bang.split(' '), dk: s.dk, da: [i, j] })),
       ...d.bt.map((s, j) => ({ loai: 'bt', ten: 'Bảo toàn khối lượng', diem: 2, de: s, da: [i, j] })),
       { loai: 'tl', ten: 'Tự luận nồng độ mol', diem: 3, de: d.tl, y: [], nho: true, da: [i] },
     ];

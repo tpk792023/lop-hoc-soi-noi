@@ -120,3 +120,4 @@ footer{margin:0;font-size:.72em}
 .phieu .bang{display:flex;flex-wrap:wrap;gap:.4em;margin-top:.5em}.phieu .bang span{border:1px solid var(--ke);border-radius:6px;padding:.1em .6em;background:#fff}
 .the .to{white-space:nowrap}
 @media(orientation:landscape){.the .to{font-size:1.3em}}
+.phieu .roi{color:var(--do);font-weight:700}

@@ -49,7 +49,7 @@ function nhanBai(b) {
   const g = b.g;
   if (!Number.isInteger(g) || S.d[g] == null || S.s[g] || b.k !== `${S.d[g]}_${S.l[g]}` || !Array.isArray(b.a)) return;
   const cau = cauCua(S.c[g]), a = sachBai(cau, b.a);
-  S.bai[g] = { a, tv: typeof b.tv === 'string' ? b.tv.slice(0, 200) : '', anh: (Array.isArray(b.anh) ? b.anh : []).filter(x => typeof x === 'string' && /^[0-9a-f]{24}$/.test(x)).slice(0, 3), ...chamBai(cau, a) };
+  S.bai[g] = { a, roi: Array.isArray(b.roi) && b.roi.length === 2 && b.roi.every(x => Number.isInteger(x) && x >= 0) ? b.roi : [0, 0], tv: typeof b.tv === 'string' ? b.tv.slice(0, 200) : '', anh: (Array.isArray(b.anh) ? b.anh : []).filter(x => typeof x === 'string' && /^[0-9a-f]{24}$/.test(x)).slice(0, 3), ...chamBai(cau, a) };
   luu(); veThe(); tieng(880, .12);
   if (mo === g && hop.open && !$('.phieu .da', hop)) xem(g); // đang chấm dở thì không vẽ lại
 }
@@ -215,7 +215,7 @@ function xem(g, cham = false) {
   const lam = (x, v) => x.loai === 'pt' ? vietPT(v) : x.loai === 'bt' ? esc(v) + ' gam' : x.loai === 'tn' ? `${'ABCDEF'[v]}. ${fmt(x.q.options[v])}` : x.loai === 'ds' ? v.map((t, i) => `${'abcdef'[i]}) ${t === null ? 'bỏ trống' : t ? 'Đúng' : 'Sai'}`).join(' &nbsp; ') : hienCT(v);
   const de = x => (x.tach ? '' : `<p>${fmt(x.de)}</p>`) + (x.loai === 'pt' ? x.y.map(t => `<p>${fmt(t)}</p>`).join('') + `<p class="bang">${x.bang.map(c => `<span>${fmt(c)}</span>`).join('')}</p>` : x.loai === 'tn' ? `<ol class="pa">${x.q.options.map(t => `<li>${fmt(t)}</li>`).join('')}</ol>` : x.loai === 'ds' ? x.q.items.map((t, i) => `<p>${'abcdef'[i]}) ${fmt(t.t)}</p>`).join('') : x.loai === 'tl' ? x.y.map(t => `<p>${fmt(t)}</p>`).join('') : '');
   const anh = x => `${MAY}/room/${S.code}/file/${x}`, coAnh = b && b.anh.length;
-  hop.innerHTML = `<div class="phieu"><header><h2>${esc(S.n[g])} · Đề số ${k}</h2>${cham ? '<span class="tg" id="tg"></span>' : ''}${b && b.tv ? `<p>${esc(b.tv)}</p>` : ''}</header>`
+  hop.innerHTML = `<div class="phieu"><header><h2>${esc(S.n[g])} · Đề số ${k}</h2>${cham ? '<span class="tg" id="tg"></span>' : ''}${b && b.tv ? `<p>${esc(b.tv)}</p>` : ''}${b && b.roi?.[0] ? `<p class="roi">Rời trang ${b.roi[0]} lần, ${b.roi[1] < 60 ? b.roi[1] + ' giây' : Math.round(b.roi[1] / 60) + ' phút'}</p>` : ''}</header>`
     + cau.map((x, i) => {
       const tl = x.loai === 'tl', co = b && coLam(x, a[i]), dap = dapAn(x);
       return `<section><h3>Câu ${i + 1}. ${x.ten}${cham && !tl ? `<label>Điểm ${chonDiem(`data-d="${i}"`, x.diem, diem[i])}</label>` : `<span>${so(x.diem)} điểm</span>`}</h3>${de(x)}`

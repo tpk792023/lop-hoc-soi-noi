@@ -51,7 +51,7 @@ const phia = {};
 function vePT(x, q) {
   const a = N.a[q], p = phia[q] || 'l', da = [...a.l, ...a.r].map(v => v[0]);
   const ve = (k, ten) => `<div class="ve${p === k ? ' chon' : ''}" data-ve="${q}" data-k="${k}"><button class="tenve" data-ve="${q}" data-k="${k}" aria-pressed="${p === k}">${ten}</button><div class="pt">${a[k].map(([c, h], i) => `${i ? '<b>+</b>' : ''}<span><input inputmode="numeric" maxlength="3" autocomplete="off" data-q="${q}" data-k="${k}" data-i="${i}" value="${esc(h)}" aria-label="Hệ số của ${c}"><bdi>${fmt(c)}</bdi><button class="bo" data-tra="${q}" data-k="${k}" data-i="${i}" aria-label="Bỏ ${c}">×</button></span>`).join('') || '<i>Chạm công thức ở bảng bên dưới</i>'}</div></div>`;
-  return ve('l', 'Chất tham gia') + '<p class="mt">→</p>' + ve('r', 'Sản phẩm')
+  return ve('l', 'Chất tham gia') + `<p class="mt">${x.dk ? `<small>${fmt(x.dk)}</small>` : ''}→</p>` + ve('r', 'Sản phẩm')
     + `<div class="bang" role="group" aria-label="Bảng công thức">${x.bang.map(c => `<button data-ct="${q}" data-c="${c}" ${da.includes(c) ? 'disabled' : ''}>${fmt(c)}</button>`).join('')}</div>`;
 }
 function than(x, q) {
@@ -66,9 +66,9 @@ function than(x, q) {
     + `<textarea id="tl" maxlength="2500" aria-label="Bài làm tự luận" placeholder="Viết từng bước, mỗi bước một dòng, có đơn vị">${esc(a)}</textarea><div class="xem" id="xem" aria-live="off"></div><p class="ghi">${CACH}</p><p class="ghi">Hoặc làm ra giấy rồi chụp gửi, tối đa 3 ảnh.</p><div class="anh" id="anh"></div>`;
 }
 function veBai() {
-  if (N.bai !== khoa()) { N = { g: N.g, bai: khoa(), a: trangMoi(), tv: N.tv || '' }; anh.forEach(x => URL.revokeObjectURL(x.u)); anh = []; luu(); }
+  if (N.bai !== khoa()) { N = { g: N.g, bai: khoa(), a: trangMoi(), tv: N.tv || '', roi: [0, 0] }; anh.forEach(x => URL.revokeObjectURL(x.u)); anh = []; luu(); }
   N.a = sachBai(C, N.a);
-  app.innerHTML = `<label><b>Tên các bạn trong nhóm</b><input id="tv" maxlength="200" autocomplete="off" value="${esc(N.tv)}"></label>`
+  app.innerHTML = `<p class="canhbao">Các em tự làm, không mở ChatGPT hay ứng dụng khác. Trang ghi lại những lần rời trang và báo cho thầy.</p><label><b>Tên các bạn trong nhóm</b><input id="tv" maxlength="200" autocomplete="off" value="${esc(N.tv)}"></label>`
     + C.map((x, i) => `<section class="cau"><h2>Câu ${i + 1}. ${x.ten}<span>${so(x.diem)} điểm</span></h2>${than(x, i)}</section>`).join('')
     + '<p class="loi" id="loi" role="alert"></p><button class="nut chinh" id="nop">Nộp bài</button>';
   veAnh(); veXem();
@@ -111,7 +111,7 @@ async function nop() {
   try {
     const gui = (b, ten, note) => { const f = new FormData(); f.append('file', new File([b], ten, { type: b.type })); f.append('name', T.n[g]); f.append('qid', de); f.append('note', note); return goi(`/room/${P}/file`, f); };
     for (const x of anh) if (!x.id) x.id = (await gui(x.b, 'bai-lam.jpg', 'anh')).id;
-    await gui(new Blob([JSON.stringify({ g, k: kk, a: N.a, tv: N.tv, anh: anh.map(x => x.id) })], { type: 'text/plain' }), 'bai.txt', 'bai');
+    await gui(new Blob([JSON.stringify({ g, k: kk, a: N.a, tv: N.tv, roi: N.roi, anh: anh.map(x => x.id) })], { type: 'text/plain' }), 'bai.txt', 'bai');
     N.nop = kk; N.sua = 0; luu(); dangNop = false; ve();
   } catch {
     dangNop = false;
@@ -141,7 +141,7 @@ document.addEventListener('click', async e => {
   else if (x.ds !== undefined) { const q = +x.ds, j = +x.j; N.a[q][j] = x.v === '1'; luu(); $$(`[data-ds="${q}"][data-j="${j}"]`).forEach(o => o.setAttribute('aria-pressed', o === b)); }
   else if ('doi' in x) { delete N.g; luu(); ve(); }
   else if ('sua' in x) { if (conLai() > 0) { N.sua = 1; luu(); } ve(); }
-  else if ('chup' in x) $('#tep').click();
+  else if ('chup' in x) { gac.chup(); $('#tep').click(); }
   else if (x.xoa !== undefined) { URL.revokeObjectURL(anh[+x.xoa].u); anh.splice(+x.xoa, 1); veAnh(); }
   else if (b.id === 'nop') {
     const t = boTrong(), kk = khoa();
@@ -174,4 +174,5 @@ setInterval(() => {
   if (c <= 0 && man.startsWith('lam') && hetGui !== khoa() && !dangNop) { hetGui = khoa(); if ($('#hoi').open) $('#hoi').close(''); nop(); }
 }, 500);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && T) lay().catch(() => {}); });
+const gac = gacTrang(() => man.startsWith('lam'), s => { const [n, t] = N.roi || [0, 0]; N.roi = [n + 1, t + s]; luu(); });
 if (P.length === 4) hoi(); else app.innerHTML = trong('Quét mã QR trên màn hình lớp', 'Mã QR của thầy sẽ đưa các em vào đúng phòng.');

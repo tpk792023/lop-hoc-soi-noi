@@ -65,3 +65,7 @@ dialog p{margin:10px 0 18px}
 .bang button:disabled{background:var(--giay);border-color:var(--ke);opacity:1;color:#b4b2c8}
 .xem{border-left:3px solid var(--muc);padding:4px 0 4px 12px;margin:10px 0;line-height:1.75;overflow-wrap:anywhere}
 .xem:empty{display:none}
+#nhacGac{position:fixed;left:12px;right:12px;bottom:16px;z-index:50;max-width:520px;margin:auto;padding:14px 18px;border-radius:12px;background:var(--do);color:#fff;font-weight:600;text-align:center}#nhacGac[hidden]{display:none}
+.cau,.tl{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}
+.mt small{display:block;font-size:.55em;font-weight:600;margin-bottom:2px}
+.canhbao{margin-top:12px;font-weight:600}

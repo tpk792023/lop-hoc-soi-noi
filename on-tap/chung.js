@@ -5,13 +5,18 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 // Tự hạ chỉ số công thức hoá học: H2SO4, Ca(OH)2, (CH3COO)2Ca; số mũ: 10^23, Na^{+}; chỉ số: C_{M}
 const NT = '(?:He|Li|Be|Ne|Na|Mg|Al|Si|Cl|Ar|Ca|Cr|Mn|Fe|Ni|Cu|Co|Ti|Sr|Pt|Zn|Br|Ag|Ba|Hg|Pb|Sn|Au|H|B|C|N|O|F|P|S|K|I|R)';
 const CT = new RegExp(`(?:${NT}\\d*|\\((?:${NT}\\d*|[–=-])+\\)\\d*)+(?![\\p{Ll}])`, 'gu');
+// Điều kiện phản ứng viết trên mũi tên: "A –t°→ B", "A → B (điều kiện: t°)"
+const DK = /\s*[-–]\s*((?:t°|t0|to(?![a-z])|nhiệt|men|lên men|xt|xúc tác)[^→<&\n]{0,40}?|\d[\d –-]*°\s?C)\s*→\s*/g;
+const tenDK = (dk, kem = '') => ` <span class="mten"><small>${dk.replace(/^t[0o](?![a-z])/, 't°')}</small><i>${kem}→</i></span> `;
 function fmt(s) {
-  return esc(s)
+  return esc(String(s ?? '').replace(/→([^→\n]*?)\s*\(điều kiện:\s*([^)\n]*)\)/g, '–$2→$1'))
     .replace(CT, (t, i, all) => /\p{L}/u.test(all[i - 1] || '') ? t : t.replace(/([A-Za-z)])(\d+)/g, '$1<sub>$2</sub>'))
     .replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>').replace(/\^([+-]?\d+)/g, '<sup>$1</sup>')
-    .replace(/_\{([^}]*)\}/g, (_, x) => '<sub>' + x.replace(/<\/?su[bp]>/g, '') + '</sub>');
+    .replace(/_\{([^}]*)\}/g, (_, x) => '<sub>' + x.replace(/<\/?su[bp]>/g, '') + '</sub>')
+    .replace(DK, (_, d) => tenDK(d.trim()));
 }
 const so = x => String(x).replace('.', ',');
+const thang10 = (dung, tong) => tong ? Math.round(dung / tong * 100) / 10 : 0;
 const KHOANH = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M62 8C30 0 6 24 8 52c2 30 28 44 52 40 26-4 38-28 32-52C86 18 62 6 38 12"/></svg>';
 const chuCai = (i, khoanh) => `<span class="chu-cai">${'ABCDEF'[i]}${khoanh ? KHOANH : ''}</span>`;
 
