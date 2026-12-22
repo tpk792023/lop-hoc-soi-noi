@@ -12,7 +12,7 @@ function fmt(s) {
   return esc(String(s ?? '').replace(/→([^→\n]*?)\s*\(điều kiện:\s*([^)\n]*)\)/g, '–$2→$1'))
     .replace(CT, (t, i, all) => /\p{L}/u.test(all[i - 1] || '') ? t : t.replace(/([A-Za-z)])(\d+)/g, '$1<sub>$2</sub>'))
     .replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>').replace(/\^([+-]?\d+)/g, '<sup>$1</sup>')
-    .replace(/_\{([^}]*)\}/g, (_, x) => '<sub>' + x.replace(/<\/?su[bp]>/g, '') + '</sub>')
+    .replace(/_\{([^}]*)\}/g, '<sub>$1</sub>')
     .replace(DK, (_, d) => tenDK(d.trim()));
 }
 const so = x => String(x).replace('.', ',');
@@ -37,10 +37,14 @@ const tatCa = set => set.bai.flatMap(b => b.questions);
 const TG = 'Tống Phước Khải - GV Trường TH&amp;THCS Đa Phước - Vĩnh Hậu - An Giang';
 const chuChay = () => `<div class="chay" role="img" aria-label="${TG}"><div>${`<b>${TG}</b>`.repeat(6)}</div></div>`;
 // Em gõ Na2CO3 thì hiện đúng công thức ngay bên dưới; gõ -> thành mũi tên; nCO2, mNaCl thì hạ công thức xuống làm chỉ số
-const CSO = new RegExp(`(^|[^\\p{L}])([nmMV])(${CT.source})(?!\\p{L})`, 'gu');
-const hienCT = s => fmt(s.replace(/-+>/g, '→').replace(CSO, '$1$2_{$3}').replace(/(^|[^\p{L}\d])(?:C(M)|m(dd|ct|dm))(?![\p{L}\d])/gu, (_, t, M, x) => t + (M ? 'C_{M}' : `m_{${x}}`)))
-  .replace(/([nmMV])<sub>([A-Za-z(][^<]*)<\/sub>/g, (_, d, c) => `<i>${d}</i><sub>${c.replace(/([A-Za-z)])(\d+)/g, '$1<sub>$2</sub>')}</sub>`)
-  .replace(/\n/g, '<br>');
+// Em gõ nNa2CO3, n Na2CO3 =, M(NaOH), CM NaOH, mddNaOH, V kk... thì phần đứng sau đều hạ xuống làm chỉ số
+const CSO = new RegExp(`(^|[^\\p{L}])([nmMV])_?(${CT.source})(?!\\p{L})`, 'gu');
+const CSO2 = new RegExp(`(^|[^\\p{L}\\d ] *|\\p{L} +)([nmMV]) +(${CT.source})(?= *(?:[=:≈+.,;)–-]|$))`, 'gmu');
+const CSO3 = new RegExp(`(^|[^\\p{L}])(?:C(M)|([mV]) ?(dd|ct))[ _]?(${CT.source})(?!\\p{L})`, 'gu');
+const haCS = s => s.replace(CSO3, (_, t, M, x, y, c) => `${t}${M ? 'C' : x}_{${M || y} ${c}}`).replace(CSO, '$1$2_{$3}').replace(CSO2, '$1$2_{$3}')
+  .replace(/(^|[^\p{L}\d])(?:C_?(M)|([mV])[ _]?(dd|ct|dm|kk|nước|không khí|dung dịch))(?![\p{L}\d])/gu, (_, t, M, x, y) => t + (M ? 'C_{M}' : `${x}_{${y}}`));
+const hienCT = s => fmt(haCS(String(s).replace(/-+>/g, '→')))
+  .replace(/(^|[^\p{L}])([nmMV])(?=<sub>[\p{L}(])/gu, '$1<i>$2</i>').replace(/\n/g, '<br>');
 // Cài đặt của thầy (số lượt mỗi khối được làm) nằm ở kênh riêng, tin mới nhất là tin có hiệu lực
 const KENH_CD = KENH + '-cd';
 async function docCD() {

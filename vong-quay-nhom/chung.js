@@ -8,9 +8,13 @@ const ha = t => t.replace(/([A-Za-z)])(\d+)/g, '$1<sub>$2</sub>');
 const fmt = s => esc(s).split(/(_\{[^}]*\})/).map(p => p.startsWith('_{') ? `<sub class="cs">${ha(p.slice(2, -1))}</sub>`
   : p.replace(CT, (t, i, all) => /\p{L}/u.test(all[i - 1] || '') ? t : ha(t))).join('').replace(/\^\{([^}]*)\}/g, '<sup>$1</sup>').replace(/\^([+-]?\d+)/g, '<sup>$1</sup>');
 // Học sinh gõ Na2CO3 -> Na₂CO₃; gõ nNa2CO3, mNaCl, MNaOH, VCO2 -> công thức nằm ở chỉ số dưới; CM, mdd, mct, Cdd -> chỉ số; -> thành mũi tên
-const CSO = new RegExp(`(^|[^\\p{L}])([nmMV])(${CT.source})(?!\\p{L})`, 'gu');
-const hienCT = s => fmt(String(s).replace(/[-=]+>/g, '→').replace(CSO, '$1$2_{$3}')
-  .replace(/(^|[^\p{L}\d])(?:C(M)|([mV])(dd|ct|dm|nước))(?![\p{L}\d])/gu, (_, t, M, x, y) => t + (M ? 'C_{M}' : `${x}_{${y}}`))).replace(/\n/g, '<br>');
+// Em gõ nNa2CO3, n Na2CO3 =, M(NaOH), CM NaOH, mddNaOH, V kk... thì phần đứng sau đều hạ xuống làm chỉ số
+const CSO = new RegExp(`(^|[^\\p{L}])([nmMV])_?(${CT.source})(?!\\p{L})`, 'gu');
+const CSO2 = new RegExp(`(^|[^\\p{L}\\d ] *|\\p{L} +)([nmMV]) +(${CT.source})(?= *(?:[=:≈+.,;)–-]|$))`, 'gmu');
+const CSO3 = new RegExp(`(^|[^\\p{L}])(?:C(M)|([mV]) ?(dd|ct))[ _]?(${CT.source})(?!\\p{L})`, 'gu');
+const haCS = s => s.replace(CSO3, (_, t, M, x, y, c) => `${t}${M ? 'C' : x}_{${M || y} ${c}}`).replace(CSO, '$1$2_{$3}').replace(CSO2, '$1$2_{$3}')
+  .replace(/(^|[^\p{L}\d])(?:C_?(M)|([mV])[ _]?(dd|ct|dm|kk|nước|không khí|dung dịch))(?![\p{L}\d])/gu, (_, t, M, x, y) => t + (M ? 'C_{M}' : `${x}_{${y}}`));
+const hienCT = s => fmt(haCS(String(s).replace(/[-=]+>/g, '→'))).replace(/\n/g, '<br>');
 const KHOANH = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M62 8C30 0 6 24 8 52c2 30 28 44 52 40 26-4 38-28 32-52C86 18 62 6 38 12"/></svg>';
 const chuCai = (i, khoanh) => `<span class="chu-cai">${'ABCDEF'[i]}${khoanh ? KHOANH : ''}</span>`;
 const so = x => String(Math.round(x * 1e6) / 1e6).replace('.', ',');
