@@ -1,6 +1,6 @@
 'use strict';
 const app = $('#app'), link = () => new URL('./?lop=' + khoi + (GH[khoi] ? '&lan=' + GH[khoi] : ''), location.href).href;
-let khoi = kho.get('otKhoi') || 8, bo = null, buoc = [], i = 0, hien = new Set(), man = 'dau', loc = '';
+let khoiBo = 0, khoi = kho.get('otKhoi') || 8, bo = null, buoc = [], i = 0, hien = new Set(), man = 'dau', loc = '';
 // Bảng điểm lưu trên máy này: {cuoi: id tin đã đọc, hs: {khoá: {name, lop, khoi, dau, cao, lan}}}
 let D = kho.get('otDiem') || { cuoi: 0, hs: {} }, mangLoi = false;
 const cong = a => a.reduce((s, x) => s + x, 0);
@@ -109,7 +109,7 @@ const tenSau = (a, b) => a.lop.localeCompare(b.lop, 'vi', { numeric: true }) || 
 async function chonKhoi(k) {
   khoi = k; kho.set('otKhoi', k);
   if (loc && !cacLop().includes(loc)) loc = '';
-  bo = await taiBo(k); hien = new Set(); i = 0;
+  bo = await taiBo(k); khoiBo = k; hien = new Set(); i = 0;
   buoc = bo.bai.flatMap((b, n) => [...b.slides.map(s => ({ n, bai: b.ten, s })), ...b.questions.map(q => ({ n, bai: b.ten, q })), ...(b.tl || []).map(t => ({ n, bai: b.ten, t }))]);
 }
 const nut = (a, t, on) => `<button data-a="${a}" ${on ? 'aria-current="page"' : ''}>${t}</button>`;
@@ -146,8 +146,18 @@ function bang() {
   app.innerHTML = khung(`<div class="kq"><section><div class="loc"><h2>Bảng điểm</h2><select id="locLop" aria-label="Chọn lớp"></select></div><div class="cuon"><table><thead><tr><th class="s">STT<th>Họ và tên<th>Lớp<th class="s">Trắc nghiệm lần 1<th class="s">Cao nhất<th class="s">Số lần<th class="s">Tự luận<th></tr></thead><tbody></tbody></table></div></section><section><h2>Câu cần ôn lại</h2><div class="cuon" id="kho"></div></section></div>`,
     `<button class="nut do" data-a="xoa">Xoá bảng điểm</button><span class="gian"></span><button class="nut chinh" data-a="excel">Tải điểm (Excel)</button>`);
 }
+// Máy chấm lại một lần các bài tự luận đã nhận trước khi phần chấm được sửa; bài thầy đã sửa điểm (từ bản này) thì giữ nguyên
+function chamLai() {
+  let doi = false;
+  if (khoiBo === khoi) for (const h of Object.values(D.hs)) if (h.khoi === khoi) for (const [no, x] of Object.entries(h.tl || {})) {
+    const t = x.v !== CHAM.BAN && deTL(no); if (!t) continue;
+    if (!x.sua) x.d = CHAM.nang(t, x.bai, x.d) || x.d; x.v = CHAM.BAN; doi = true;
+  }
+  if (doi) kho.set('otDiem', D);
+}
 function soLieu() {
   if (!bo || !$('#si')) return;
+  chamLai();
   const hs = hocSinh(), nop = hs.filter(h => h.dau);
   $('#si').textContent = mangLoi ? 'Mất mạng, đang thử lại' : `${nop.length}/${hs.length} em đã nộp`;
   if ($('#so')) $('#so').textContent = hs.length ? `${hs.length} em đã vào, ${nop.length} em đã nộp bài` : '';
@@ -184,7 +194,7 @@ function moTL() {
 $('#tlTo').onclick = e => { e.target.closest('[data-to]')?.closest('figure').classList.toggle('to'); if (e.target.closest('[data-dong]')) $('#tlTo').close(); };
 $('#tlTo').onchange = e => {
   const { no, j } = e.target.dataset, h = D.hs[xemTL]; if (!no || !h?.tl?.[no]) return;
-  h.tl[no].d[j] = +e.target.value; kho.set('otDiem', D); soLieu();
+  h.tl[no].d[j] = +e.target.value; h.tl[no].sua = 1; kho.set('otDiem', D); soLieu();
   const [g] = diemTL(h); $('#tlTo header b').textContent = `${so(diem10TL(h))} điểm, đúng ${so(g)}/${tongY()} ý`; $(`#tlTo [data-db="${no}"]`).textContent = so(thang10(cong(h.tl[no].d), h.tl[no].d.length)) + ' điểm';
 };
 

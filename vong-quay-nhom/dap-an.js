@@ -25,7 +25,7 @@ const BUOC = t => [
   { d: 1, nhan: 'Tính số mol', giai: `n_{${t.c}} = ${so(t.m)} : ${so(t.M)} = ${so(t.n)} (mol)` },
   { d: 1, nhan: 'Tính nồng độ mol', giai: `C_{M} = ${so(t.n)} : ${so(t.V)} = ${so(t.CM)} (M)` },
 ];
-const docSo = s => { const m = String(s ?? '').match(/-?\d+(?:[.,]\d+)?/); return m ? parseFloat(m[0].replace(',', '.')) : NaN; };
+const docSo = s => { const m = String(s ?? '').split(/[=:]/).pop().match(/(?<![\p{L}\d.,])-?\d+(?:\s?[.,]\s?\d+)?/u); return m ? parseFloat(m[0].replace(/\s/g, '').replace(',', '.')) : NaN; };
 const gan = (a, b) => Math.abs(a - b) <= Math.abs(b) * 0.01 + 1e-9;
 // Ghép bảng công thức: đúng chất ở cả hai vế được nửa điểm, cân bằng đúng được nửa còn lại
 const tachPT = s => s.split(' → ').map(v => v.split(' + ').map(c => { const m = c.match(/^(\d*)(.+)$/); return [m[2], +m[1] || 1]; }));
